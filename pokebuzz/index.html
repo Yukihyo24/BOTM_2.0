@@ -259,7 +259,18 @@
 .pokebuzz-game:fullscreen #pokebuzzFrame{height:100dvh}
 @media(max-width:760px){#pokebuzzFrame{height:max(710px,calc(100dvh - 180px))}.pokebuzz-meta{font-size:.85rem}}
 </style>
-</head>
+<style>
+@media(min-width:761px){
+.pokebuzz-main{padding:10px 14px!important;display:flex;flex-direction:column;height:100dvh;min-height:0;overflow:hidden}
+.pokebuzz-main .home-topbar{margin:0 0 5px!important;padding:0!important;min-height:0;flex:0 0 auto;align-items:center}
+.pokebuzz-main .home-topbar h1{font-size:1.35rem!important;margin:0!important}.pokebuzz-main .eyebrow{font-size:.65rem}
+.pokebuzz-main .top-stats{gap:5px!important}.pokebuzz-main .stat-pill{padding:4px 8px!important;min-height:0!important;font-size:.8rem}
+.pokebuzz-meta{margin:3px 0 6px;font-size:.75rem;flex:0 0 auto}.pokebuzz-meta button{padding:4px 9px}
+.pokebuzz-game{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
+#pokebuzzFrame{height:100%;min-height:0;flex:1 1 0}
+.pokebuzz-game:fullscreen #pokebuzzFrame{height:100dvh}
+}
+</style></head>
 <body class="home-page">
 <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
   <span class="hamburger"><span></span></span>

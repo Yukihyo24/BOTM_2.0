@@ -60,6 +60,21 @@ button{background:linear-gradient(155deg,#302047,#211632);border:1px solid #6243
 #bossHint{color:#e5c8ff;font-size:.76rem}#winStats{white-space:pre-line;line-height:1.7;color:#e3cef8}
 #win h2{color:#ffe29b;text-shadow:0 0 25px #f6cc61aa}
 @media(max-width:600px){#mode,#win{padding:8px;gap:6px}.mode-options{gap:5px}.mode-options button{min-width:110px;max-width:140px;padding:7px;min-height:64px}.mode-options small{font-size:10px}#winStats{font-size:12px;line-height:1.3}}
+
+/* Disposition compacte BOTM : carte et commandes côte à côte. */
+main{max-width:1600px;padding:8px;width:100%;min-width:0}
+h1{font-size:1.05rem;margin:0 0 5px;padding:0}
+.hud{padding:6px 9px;gap:4px 12px;font-size:.82rem;justify-content:flex-start}.bar{width:75px}
+#mission{margin:5px 0;padding:5px 9px;font-size:.8rem}
+.play-layout{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:8px;align-items:start}
+.wrap{margin:0;width:100%;max-width:calc((100dvh - 110px)*900/560);justify-self:center}
+.dock{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;align-content:start}
+.dock button{min-width:0;padding:5px 4px;text-align:center;font-size:.78rem;line-height:1.15;min-height:65px}
+.dock button img{float:none;display:block;margin:0 auto 2px;width:30px;height:30px}.dock button small{font-size:.68rem;white-space:normal;margin-top:3px}.dock #nb{grid-column:1/-1;min-height:42px}.dock #nb img{float:left;margin:0 5px}
+.note{font-size:.72rem;margin:5px 0}.note summary{cursor:pointer;color:#d8bfff}.note p{margin:4px 0}
+#mini{width:clamp(85px,15%,150px);height:auto;aspect-ratio:180/113}
+@media(max-width:650px){.play-layout{grid-template-columns:1fr}.wrap{max-width:100%}.dock{grid-template-columns:repeat(3,minmax(0,1fr))}.dock #nb{grid-column:auto}}
+@media(min-width:651px) and (max-height:460px){.dock button{min-height:49px}.dock button img{width:20px;height:20px}.wrap{max-width:calc((100dvh - 85px)*900/560)}}
 </style></head>
 <body><main>
 <h1>Backyard Pokébuzz</h1>
@@ -72,14 +87,14 @@ button{background:linear-gradient(155deg,#302047,#211632);border:1px solid #6243
 <span>Tourelles <b id="turCount">0 / 0</b></span>
 </div>
 <div id="mission" hidden><strong id="missionTitle"></strong><span id="missionText"></span><span id="missionProgress"></span></div>
-<div class="wrap"><canvas id="c" width="900" height="560"></canvas><canvas id="mini" width="180" height="113"></canvas>
+<div class="play-layout"><div class="wrap"><canvas id="c" width="900" height="560"></canvas><canvas id="mini" width="180" height="113"></canvas>
 <div id="bossHud" hidden><strong id="bossName"></strong> · <span id="bossHP"></span><div class="boss-track"><i id="bossFill"></i></div><div id="bossHint"></div></div>
 <div id="mode"><h2>Choisis ton mode de jeu</h2><div class="mode-options"><button data-mode="conquete"><strong>Conquête</strong><small>15 camps · 3 QG · Boss final</small></button><button data-mode="infini"><strong>Infini</strong><small>Survis et bats ton record de camps détruits.</small></button></div></div>
 <div id="win"><h2>Victoire !</h2><strong id="winBoss"></strong><div id="winStats"></div><button id="winAgain">Nouvelle partie</button></div>
 <div id="pick"><div style="font-size:1.4rem;font-weight:600">Choisis ta voie</div><div class="opts"><button data-k="plante">Plante<small>Mystherbe … Viridium</small></button><button data-k="eau">Eau<small>Marill … Suicune</small></button><button data-k="feu">Feu<small>Ponyta … Entei</small></button><button data-k="elec">Électrique<small>Magneti … Raikou</small></button></div></div>
 <div id="over"><div style="font-size:1.4rem;font-weight:600">Toutes tes bases sont tombées</div><div id="score"></div><button id="again">Rejouer</button></div></div>
-<div class="dock" id="dock"></div>
-<p class="note">Pose ta base où tu veux. Recrute (1 à 6) : les recrues sortent de la base entourée de jaune (clique une base pour l’activer). Fais un clic glissé pour sélectionner des Pokémon (A : tous, Échap : désélectionner), puis clique sur le sol pour les déplacer ou sur un ennemi pour l’attaquer. Tourelles Pokémon fixes (T, Y) : 8 par base, rattachées à la base disponible la plus proche et détruites avec elle. Nouvelle base (B) n’importe où loin des camps. Déplace la vue avec les flèches, le clic droit glissé ou la mini-carte. Jeu de fan. Sprites des boss : PokéAPI (https://github.com/PokeAPI/sprites), personnages Pokémon appartenant à leurs ayants droit.</p>
+<div class="dock" id="dock"></div></div>
+<details class="note"><summary>Commandes et aide</summary><p>Pose ta base où tu veux. Recrute (1 à 6) : les recrues sortent de la base entourée de jaune (clique une base pour l’activer). Fais un clic glissé pour sélectionner des Pokémon (A : tous, Échap : désélectionner), puis clique sur le sol pour les déplacer ou sur un ennemi pour l’attaquer. Tourelles Pokémon fixes (T, Y) : 8 par base, rattachées à la base disponible la plus proche et détruites avec elle. Nouvelle base (B) n’importe où loin des camps. Déplace la vue avec les flèches, le clic droit glissé ou la mini-carte. Jeu de fan. Sprites des boss : PokéAPI (https://github.com/PokeAPI/sprites), personnages Pokémon appartenant à leurs ayants droit.</p></details>
 </main>
 <script>
 const cv=document.getElementById("c"),g=cv.getContext("2d"),VW=900,VH=560,W=2400,H=1500,$=id=>document.getElementById(id),cam={x:W/2-VW/2,y:H/2-VH/2};
