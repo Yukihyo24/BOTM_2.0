@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b1d">
+<title>Backyard Pokébuzz | Battle of the Multiverse</title>
+<link rel="stylesheet" href="/BOTM_2.0/styles.css">
+<style>
+/* BOTM — barre latérale avec menu défilant */
+.sidebar{
+  height:100vh;
+  height:100dvh;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+
+.sidebar .side-brand{
+  flex:0 0 auto;
+}
+
+.sidebar .side-nav{
+  flex:1 1 auto;
+  min-height:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  padding-right:6px;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(139,92,246,.65) rgba(255,255,255,.04);
+  overscroll-behavior:contain;
+}
+
+.sidebar .side-nav::-webkit-scrollbar{
+  width:6px;
+}
+
+.sidebar .side-nav::-webkit-scrollbar-track{
+  background:rgba(255,255,255,.04);
+  border-radius:999px;
+}
+
+.sidebar .side-nav::-webkit-scrollbar-thumb{
+  background:linear-gradient(180deg,#7657ff,#a12cff);
+  border-radius:999px;
+}
+
+.sidebar .side-quote,
+.sidebar .side-logout{
+  flex:0 0 auto;
+}
+
+/* Sur les écrans moins hauts, on libère encore un peu d'espace au menu. */
+@media (max-height:850px){
+  .sidebar .side-quote{
+    display:none;
+  }
+}
+</style>
+<style>
+/* ===== BOTM — menu mobile compact V2 ===== */
+.mobile-menu-toggle,
+.mobile-menu-backdrop{
+  display:none;
+}
+
+@media (max-width: 760px){
+  body.home-page{
+    overflow-x:hidden;
+  }
+
+  .shell{
+    display:block !important;
+  }
+
+  /* Barre compacte visible en permanence */
+  .mobile-menu-toggle{
+    position:fixed;
+    top:14px;
+    left:14px;
+    z-index:10020;
+    display:flex;
+    align-items:center;
+    gap:9px;
+    min-height:44px;
+    padding:10px 14px;
+    border:1px solid rgba(137,103,255,.42);
+    border-radius:13px;
+    background:rgba(8,12,34,.94);
+    color:#fff;
+    font:inherit;
+    font-weight:800;
+    box-shadow:0 10px 28px rgba(0,0,0,.28);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    cursor:pointer;
+  }
+
+  .mobile-menu-toggle .hamburger{
+    width:18px;
+    height:14px;
+    position:relative;
+    display:block;
+  }
+
+  .mobile-menu-toggle .hamburger::before,
+  .mobile-menu-toggle .hamburger::after,
+  .mobile-menu-toggle .hamburger span{
+    content:"";
+    position:absolute;
+    left:0;
+    width:18px;
+    height:2px;
+    border-radius:2px;
+    background:#a98cff;
+  }
+
+  .mobile-menu-toggle .hamburger::before{top:0}
+  .mobile-menu-toggle .hamburger span{top:6px}
+  .mobile-menu-toggle .hamburger::after{top:12px}
+
+  .mobile-menu-backdrop{
+    position:fixed;
+    inset:0;
+    z-index:10000;
+    background:rgba(2,5,18,.72);
+    backdrop-filter:blur(5px);
+    -webkit-backdrop-filter:blur(5px);
+  }
+
+  body.mobile-menu-open .mobile-menu-backdrop{
+    display:block;
+  }
+
+  /* La sidebar devient un tiroir au lieu d'occuper toute la page */
+  .sidebar{
+    position:fixed !important;
+    top:0;
+    left:0;
+    bottom:0;
+    z-index:10010;
+    width:min(82vw,310px) !important;
+    height:100dvh !important;
+    display:flex !important;
+    flex-direction:column !important;
+    padding:18px 14px 16px !important;
+    margin:0 !important;
+    overflow:hidden !important;
+    background:
+      radial-gradient(circle at 0 0,rgba(104,61,255,.18),transparent 32%),
+      #070b1d !important;
+    border-right:1px solid rgba(138,105,255,.28);
+    box-shadow:24px 0 60px rgba(0,0,0,.5);
+    transform:translateX(-105%);
+    transition:transform .24s ease;
+  }
+
+  body.mobile-menu-open .sidebar{
+    transform:translateX(0);
+  }
+
+  .sidebar .side-brand{
+    min-height:auto !important;
+    padding:7px 8px 15px !important;
+    margin:0 0 5px !important;
+  }
+
+  .sidebar .side-brand img{
+    width:42px !important;
+    height:42px !important;
+  }
+
+  .sidebar .side-brand strong{
+    font-size:1.25rem !important;
+  }
+
+  .sidebar .side-brand span{
+    font-size:.65rem !important;
+  }
+
+  /* Une seule colonne, dense et réellement défilable */
+  .sidebar .side-nav{
+    display:flex !important;
+    flex:1 1 auto !important;
+    min-height:0 !important;
+    flex-direction:column !important;
+    grid-template-columns:none !important;
+    gap:4px !important;
+    overflow-y:auto !important;
+    overflow-x:hidden !important;
+    padding:5px 4px 12px !important;
+    margin:0 !important;
+    overscroll-behavior:contain;
+  }
+
+  .sidebar .side-nav a{
+    display:flex !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    width:100% !important;
+    min-height:44px !important;
+    height:auto !important;
+    margin:0 !important;
+    padding:9px 11px !important;
+    gap:11px !important;
+    border-radius:11px !important;
+    font-size:.94rem !important;
+    line-height:1.2 !important;
+    text-align:left !important;
+  }
+
+  .sidebar .side-nav a span{
+    flex:0 0 24px !important;
+    width:24px !important;
+    text-align:center !important;
+    font-size:1rem !important;
+  }
+
+  .sidebar .side-nav a.active{
+    min-height:44px !important;
+  }
+
+  .sidebar .side-quote{
+    display:none !important;
+  }
+
+  .sidebar .side-logout{
+    flex:0 0 auto !important;
+    min-height:42px !important;
+    margin:8px 4px 0 !important;
+  }
+
+  /* Le contenu ne commence plus sous un menu géant */
+  .home-main{
+    width:100% !important;
+    margin:0 !important;
+    padding-top:72px !important;
+  }
+
+  .home-topbar{
+    padding-top:0 !important;
+  }
+}
+</style>
+<style>
+#admin-link[hidden],#pokebuzzFrame[hidden],#gameStatus[hidden],#gameFullscreen[hidden]{display:none!important}
+.pokebuzz-main{min-width:0}
+.pokebuzz-main .home-topbar{margin-bottom:14px}
+.pokebuzz-meta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:12px 0;color:#d9c8f5}
+.pokebuzz-meta span{flex:1}
+.pokebuzz-meta button{border:1px solid #8a65ce;background:#261743;color:#f1eaff;border-radius:8px;font:inherit;padding:8px 14px;cursor:pointer}
+.pokebuzz-meta button:hover{background:#3e2662}
+.pokebuzz-meta button:focus-visible{outline:2px solid #c5a5ff;outline-offset:3px}
+.pokebuzz-game{background:#100b1d;border:1px solid #674692;border-radius:14px;overflow:hidden;box-shadow:0 6px 24px #08051066;min-width:0}
+#pokebuzzFrame{width:100%;height:max(690px,calc(100dvh - 180px));display:block;border:0;background:#100b1d;min-width:0}
+#gameStatus{min-height:180px;padding:36px 20px;display:grid;place-content:center;text-align:center;color:#e3cef8}
+#gameStatus a{color:#d5b6ff}
+.pokebuzz-game:fullscreen{border:0;border-radius:0;background:#100b1d}
+.pokebuzz-game:fullscreen #pokebuzzFrame{height:100dvh}
+@media(max-width:760px){#pokebuzzFrame{height:max(710px,calc(100dvh - 180px))}.pokebuzz-meta{font-size:.85rem}}
+</style>
+</head>
+<body class="home-page">
+<button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
+  <span class="hamburger"><span></span></span>
+  <span>Menu</span>
+</button>
+<div class="mobile-menu-backdrop" id="mobileMenuBackdrop"></div>
+
+<div class="shell">
+
+  <aside class="sidebar">
+    <a class="side-brand" href="/BOTM_2.0/index.html">
+      <img src="/BOTM_2.0/assets/botm-logo-mark.png" alt="BOTM">
+      <div>
+        <strong>BOTM</strong>
+        <span>Battle of the Multiverse</span>
+      </div>
+    </a>
+
+    <nav class="side-nav">
+      <a href="/BOTM_2.0/index.html"><span>❓</span> Guide débutant (accueil)</a>
+      <a href="/BOTM_2.0/index.html"><span>🏠</span> Accueil</a>
+      <a href="/BOTM_2.0/profil.html"><span>👤</span> Profil</a>
+      <a href="/BOTM_2.0/messages.html"><span>✉️</span> Messages</a>
+      <a href="/BOTM_2.0/communaute.html"><span>👥</span> Communauté</a>
+      <a href="/BOTM_2.0/collection.html"><span>🃏</span> Collection</a>
+      <a href="/BOTM_2.0/catalogue.html"><span>📚</span> Catalogue</a>
+      <a href="/BOTM_2.0/succes.html"><span>🏆</span> Succès</a>
+      <a href="/BOTM_2.0/echanges.html"><span>🔄</span> Échanges</a>
+      <a href="/BOTM_2.0/boutique.html"><span>💰</span> Boutique</a>
+      <a href="/BOTM_2.0/booster.html"><span>🎁</span> Boosters</a>
+      <a href="/BOTM_2.0/pioche.html"><span>✨</span> Pioche Miracle</a>
+      <a href="/BOTM_2.0/duel-lobby.html"><span>🆚</span> Duel PvP</a>
+      <a href="/BOTM_2.0/campagne.html"><span>🗺️</span> Campagne</a>
+      <a href="/BOTM_2.0/raids-titans.html"><span>🏟️</span> Raids Titans</a>
+      <a href="/BOTM_2.0/jeu.html"><span>🗡️</span> Combat</a>
+      <a href="/BOTM_2.0/survivor.html"><span>🏔️</span> Survivor Valley</a>
+      <a class="active" aria-current="page" href="/BOTM_2.0/pokebuzz/"><span>⚔️</span> Backyard Pokébuzz</a>
+      <a href="/BOTM_2.0/ascension.html"><span>🪜</span> L’Ascension</a>
+      <a href="/BOTM_2.0/autoroute.html"><span>🏎️</span> Autoroute de la Fortune</a>
+      <a href="/BOTM_2.0/roulette.html"><span>🎰</span> Roulette</a>
+      <a id="admin-link" href="/BOTM_2.0/admin.html" hidden><span>⚙️</span> Administration</a>
+    </nav>
+
+    <div class="side-quote">
+      <span></span>
+      <p>Des univers infinis.<br>Une seule collection.</p>
+    </div>
+
+    <button class="side-logout" id="logout">Déconnexion</button>
+  </aside>
+  <main class="home-main pokebuzz-main">
+    <header class="home-topbar">
+      <div>
+        <div class="eyebrow">Battle of the Multiverse</div>
+        <h1>Backyard Pokébuzz</h1>
+      </div>
+      <div class="top-stats">
+        <div class="stat-pill"><span class="stat-icon">👤</span><div><b data-user>Joueur</b><small>connecté</small></div></div>
+        <div class="stat-pill"><span class="stat-icon">💠</span><div><b data-points>—</b><small>points BOTM</small></div></div>
+        <div class="stat-pill"><span class="stat-icon">🎁</span><div><b data-boosters>—</b><small>boosters</small></div></div>
+        <div class="stat-pill"><span class="stat-icon">✨</span><div><b data-miracles>—</b><small>pioches</small></div></div>
+      </div>
+    </header>
+    <div class="pokebuzz-meta">
+      <span>Mode Conquête ou Infini · Partie libre, sans récompenses BOTM pour le moment.</span>
+      <button id="gameFullscreen" type="button" hidden>⛶ Plein écran</button>
+    </div>
+    <section class="pokebuzz-game" id="gamePanel" aria-label="Jeu Backyard Pokébuzz">
+      <div id="gameStatus" role="status" aria-live="polite">Vérification de la connexion BOTM…</div>
+      <iframe id="pokebuzzFrame" title="Backyard Pokébuzz – jeu de stratégie" sandbox="allow-scripts" hidden></iframe>
+    </section>
+  </main>
+</div>
+<script>
+(() => {
+  const toggle = document.getElementById("mobileMenuToggle");
+  const backdrop = document.getElementById("mobileMenuBackdrop");
+  const sidebar = document.querySelector(".sidebar");
+  if (!toggle || !backdrop || !sidebar) return;
+
+  const closeMenu = () => {
+    document.body.classList.remove("mobile-menu-open");
+    toggle.setAttribute("aria-expanded","false");
+  };
+
+  const openMenu = () => {
+    document.body.classList.add("mobile-menu-open");
+    toggle.setAttribute("aria-expanded","true");
+  };
+
+  toggle.addEventListener("click", () => {
+    document.body.classList.contains("mobile-menu-open") ? closeMenu() : openMenu();
+  });
+
+  backdrop.addEventListener("click", closeMenu);
+
+  sidebar.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", closeMenu);
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeMenu();
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 760) closeMenu();
+  });
+})();
+</script>
+<script type="module">
+const status = document.getElementById("gameStatus");
+const frame = document.getElementById("pokebuzzFrame");
+const fullscreen = document.getElementById("gameFullscreen");
+const logout = document.getElementById("logout");
+
+function hideGame() {
+  frame.hidden = true;
+  frame.removeAttribute("src");
+  fullscreen.hidden = true;
+}
+function showError(message) {
+  hideGame();
+  status.hidden = false;
+  status.textContent = message;
+  const link = document.createElement("a");
+  link.href = "/BOTM_2.0/index.html";
+  link.textContent = "Retour à l’accueil BOTM";
+  status.append(document.createElement("br"), link);
+}
+async function boot() {
+  try {
+    const {BOTM, supabase} = await import("/BOTM_2.0/app.js");
+    logout.onclick = async () => { await BOTM.signOut(); };
+    const session = await BOTM.requireAuth();
+    if (!session) return;
+    const profile = await BOTM.profile();
+    if (!profile.starter_claimed) {
+      location.href = "/BOTM_2.0/starter.html";
+      return;
+    }
+    if (profile.role === "admin") document.getElementById("admin-link").hidden = false;
+    document.querySelectorAll("[data-user]").forEach(el => el.textContent = profile.username || "Joueur");
+    document.querySelectorAll("[data-points]").forEach(el => el.textContent = Number(profile.points || 0).toLocaleString("fr-FR"));
+    document.querySelectorAll("[data-boosters]").forEach(el => el.textContent = profile.boosters ?? 0);
+    document.querySelectorAll("[data-miracles]").forEach(el => el.textContent = profile.miracle_draws ?? 0);
+    supabase.auth.onAuthStateChange((event) => {
+      if (event === "SIGNED_OUT") {
+        hideGame();
+        location.href = "/BOTM_2.0/login.html";
+      }
+    });
+    frame.src = "/BOTM_2.0/pokebuzz/game.html";
+    frame.hidden = false;
+    status.hidden = true;
+    if (document.fullscreenEnabled) fullscreen.hidden = false;
+  } catch (error) {
+    console.error("Chargement de Backyard Pokébuzz :", error);
+    showError("Impossible de charger le compte BOTM. Réessaie depuis l’accueil.");
+  }
+}
+fullscreen.addEventListener("click", async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.getElementById("gamePanel").requestFullscreen();
+    frame.focus();
+  } catch (error) { console.warn("Plein écran indisponible",error); }
+});
+boot();
+</script>
+</body>
+</html>
