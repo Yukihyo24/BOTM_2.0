@@ -21,7 +21,7 @@ footer{flex:none;padding:10px 16px 12px;border-top:1px solid #47336c;background:
 .stripwrap{display:flex;align-items:stretch;gap:6px}.nav{font-size:25px;padding:0 10px}.strip{position:relative;display:block;height:142px;overflow-x:auto;overflow-y:hidden;flex:1;min-width:0;padding:0;scrollbar-color:#7657ff #090e25;scrollbar-width:auto}
 .tile{position:absolute;top:3px;width:114px;height:114px;display:grid;place-items:center;border:1px solid #3c345d;border-radius:7px;background:#0d1536;cursor:grab;padding:3px;touch-action:pan-x}.tile:hover{background:#221d49}.tile.selected{outline:2px solid var(--accent);outline-offset:-2px;background:#34215f}.tile canvas{width:100%;height:100%;object-fit:contain;pointer-events:none}.noPieces{color:#9ea8c7;position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}.tray-track{position:relative;height:100%;min-width:100%}
 #ghost{position:fixed;pointer-events:none;z-index:10;display:none;filter:drop-shadow(0 5px 5px #0009)}
-dialog{background:#0a102a;color:var(--text);border:1px solid #62428e;border-radius:12px;padding:14px;width:min(94vw,1250px);max-width:94vw;max-height:94vh}dialog::backdrop{background:#000b}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}#original{display:block;width:100%;max-height:80vh;object-fit:contain}
+dialog{background:#0a102a;color:var(--text);border:1px solid #62428e;border-radius:12px;padding:14px;width:min(94vw,1250px);max-width:94vw;max-height:94vh}dialog::backdrop{background:#000b}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}#original{display:block;width:auto;height:auto;max-width:100%;max-height:80vh;object-fit:contain;margin:0 auto}
 @media(max-width:800px){header{padding:8px;gap:7px}.brand{font-size:17px}.stats{margin-left:0}button,select,.file{padding:6px 8px;font-size:12px}footer{padding:7px}.strip{height:115px}.tile{width:88px;height:88px}.status{font-size:11px}.nav{padding:0 5px}.traytop{gap:4px}}
 
 .home-link{display:flex;align-items:center;color:var(--text);text-decoration:none;font-weight:700;gap:7px;white-space:nowrap}.home-link img{width:29px;height:29px;object-fit:contain}
@@ -117,7 +117,7 @@ header.topbar{flex:none;min-height:54px;padding:6px 12px;gap:8px;flex-wrap:nowra
   <aside id="sideMenu" aria-label="Commandes du puzzle">
     <div class="side-heading"><strong>Atelier Puzzle</strong><button id="menuClose" aria-label="Fermer le menu" type="button">✕</button></div>
     <div id="sourceName"></div>
-    <div class="side-section"><div class="controls"><button id="openGallery" class="primary" disabled>Galerie BOTM</button><label class="file">Importer une image privée<input id="file" type="file" accept="image/*" hidden disabled></label><select id="count" aria-label="Nombre de pièces"><option value="100">100 pièces</option><option value="200">200 pièces</option><option value="400">400 pièces</option><option value="500">500 pièces</option><option value="800">800 pièces</option><option value="1000">1 000 pièces</option></select><button id="restart" class="primary" disabled>Nouveau puzzle</button></div></div>
+    <div class="side-section"><div class="controls"><button id="openGallery" class="primary" disabled>Galerie BOTM</button><label class="file">Importer une image privée<input id="file" type="file" accept="image/*" hidden disabled></label><select id="count" aria-label="Nombre de pièces"><option value="20">20 pièces</option><option value="50">50 pièces</option><option value="100">100 pièces</option><option value="200">200 pièces</option><option value="300">300 pièces</option><option value="400">400 pièces</option></select><button id="restart" class="primary" disabled>Nouveau puzzle</button></div></div>
     <div class="side-section"><h3>Affichage</h3><button id="show" disabled>Image originale</button><button id="grid" aria-pressed="false" disabled>Grille</button></div>
     <div class="side-section"><h3>Rangement</h3><div class="sort"><button id="edges" aria-pressed="false" disabled>Bordures uniquement</button><select id="target" aria-label="Destination de rangement" disabled><option value="0">Vers : barre principale</option><option value="1">Vers : plateau 1</option><option value="2">Vers : plateau 2</option><option value="3">Vers : plateau 3</option><option value="4">Vers : plateau 4</option></select><button id="move" disabled>Ranger</button></div></div>
     <div class="side-section"><h3>Récompense</h3><button id="rewardButton" class="reward-button" title="Récompenses de la partie">💠 300 points</button><span id="save">Non démarré</span></div>
@@ -135,21 +135,23 @@ header.topbar{flex:none;min-height:54px;padding:6px 12px;gap:8px;flex-wrap:nowra
 <dialog id="modal"><div class="modalhead"><strong>Image originale</strong><button id="close">Fermer ✕</button></div><img id="original" alt="Image originale du puzzle"></dialog>
 
 <dialog id="gallery"><div class="modalhead"><h2>Galerie BOTM</h2><div><button id="galleryRefresh">Actualiser</button> <button id="galleryClose">Fermer ✕</button></div></div>
-<div class="gallery-toolbar"><input id="gallerySearch" type="search" placeholder="Rechercher une image…" aria-label="Rechercher une image"><label>Difficulté <select id="galleryCount" aria-label="Nombre de pièces de la galerie"><option value="100">100</option><option value="200">200</option><option value="400">400</option><option value="500">500</option><option value="800">800</option><option value="1000">1 000</option></select></label></div>
+<div class="gallery-toolbar"><input id="gallerySearch" type="search" placeholder="Rechercher une image…" aria-label="Rechercher une image"><label>Difficulté <select id="galleryCount" aria-label="Nombre de pièces de la galerie"><option value="20">20</option><option value="50">50</option><option value="100">100</option><option value="200">200</option><option value="300">300</option><option value="400">400</option></select></label></div>
 <div id="galleryReward"></div><div id="galleryStatus" role="status" aria-live="polite"></div><div class="gallery-grid" id="galleryGrid"></div></dialog>
 <dialog id="rewardDialog"><div class="modalhead"><strong>Récompenses BOTM</strong><button id="rewardClose">Fermer ✕</button></div><h2 id="rewardTitle">Récompense du puzzle</h2><p id="rewardDifficulty"></p><div id="rewardAmounts"></div><p id="rewardResult" role="status" aria-live="polite"></p><div class="reward-actions"><button id="rewardRetry" class="primary" hidden>Réessayer</button></div></dialog>
 <div id="authGate"><div><h2 id="authMessage">Connexion à BOTM…</h2><p><a href="./index.html">Retour à l’accueil</a></p></div></div>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),board=$('board'),ctx=board.getContext('2d'),strip=$('strip'),ghost=$('ghost'),gc=ghost.getContext('2d');
-const allowed=[100,200,400,500,800,1000], tabNames=['Pièces','Plateau 1','Plateau 2','Plateau 3','Plateau 4'];
+const allowed=[20,50,100,200,300,400], restoreAllowed=[20,50,100,200,300,400,500,800,1000], tabNames=['Pièces','Plateau 1','Plateau 2','Plateau 3','Plateau 4'];
 // Sur GitHub Pages, le propriétaire et le dépôt sont détectés automatiquement.
  // Si BOTM utilise un domaine personnalisé, renseigner ici : "proprietaire/BOTM_2.0".
  const GITHUB_REPOSITORY = "";
  const GITHUB_BRANCH = ""; // facultatif, branche par défaut si vide
  const GALLERY_FOLDER = "assets/puzzle";
- const REWARDS={100:{points:300,boosters:0,miracle_draws:0},200:{points:400,boosters:0,miracle_draws:0},400:{points:500,boosters:0,miracle_draws:0},500:{points:500,boosters:0,miracle_draws:1},800:{points:1000,boosters:1,miracle_draws:0},1000:{points:1000,boosters:1,miracle_draws:1}};
- let rewardRun=null,rewardClient=null,rewardStartQueue=Promise.resolve(),rewardTimer=0,oldCompleted=false;
+ const REWARDS={20:{points:300,boosters:0,miracle_draws:0},50:{points:400,boosters:0,miracle_draws:0},100:{points:500,boosters:0,miracle_draws:0},200:{points:500,boosters:0,miracle_draws:1},300:{points:1000,boosters:1,miracle_draws:0},400:{points:1000,boosters:1,miracle_draws:1}};
+ // Ancien barème uniquement pour les sauvegardes déjà démarrées.
+ const LEGACY_REWARDS={100:{points:300,boosters:0,miracle_draws:0},200:{points:400,boosters:0,miracle_draws:0},400:{points:500,boosters:0,miracle_draws:0},500:{points:500,boosters:0,miracle_draws:1},800:{points:1000,boosters:1,miracle_draws:0},1000:{points:1000,boosters:1,miracle_draws:1}};
+ let rewardRun=null,rewardClient=null,rewardStartQueue=Promise.resolve(),rewardTimer=0,oldCompleted=false,legacyNoReward=false;
  let galleryWarning="";
  const lockedCanvas=document.createElement('canvas'),lockedCtx=lockedCanvas.getContext('2d');
 const track=document.createElement('div');track.className='tray-track';
@@ -177,9 +179,10 @@ function rewardText(r,sep=' + '){if(!r)return '';const a=[Number(r.points||0).to
 function rewardDifficulty(){return pieces.length||Number($('count').value)}
 function updateGalleryReward(){$('galleryReward').textContent='Récompense à la fin : '+rewardText(REWARDS[Number($('galleryCount').value)])}
 function updateRewardUI(){
- const r=rewardRun,amount=r?.awarded||REWARDS[rewardDifficulty()],button=$('rewardButton'),dialog=$('rewardDialog'),preview=rewardText(amount);
+ const r=rewardRun,amount=r?.awarded||r?.offer||REWARDS[rewardDifficulty()]||LEGACY_REWARDS[rewardDifficulty()],button=$('rewardButton'),dialog=$('rewardDialog'),preview=rewardText(amount);
  let short='💠 '+preview,status='Terminez le puzzle pour recevoir cette récompense.',kind='',retry=false;
  if(oldCompleted){short='Partie antérieure';status='Ce puzzle était déjà terminé avant la mise à jour des récompenses.'}
+ else if(legacyNoReward||r?.status==='legacy_disabled'){short='Ancienne difficulté';status='Cette ancienne partie n’avait pas de session de récompense enregistrée. Vous pouvez la terminer sans gain ou lancer un nouveau puzzle de 20 à 400 pièces.';kind='warn'}
  else if(r?.status==='claimed'){short='✓ Récompense reçue';status='Les gains ont été crédités sur votre compte BOTM.';kind='ok'}
  else if(r?.status==='canceled'){short='Partie abandonnée';status='Cette partie a été remplacée par une nouvelle partie, éventuellement sur un autre appareil. Aucun gain supplémentaire.';kind='warn'}
  else if(r?.claimPending){short='Récompense en cours…';status='Vérification et attribution par BOTM…'}
@@ -190,7 +193,7 @@ function updateRewardUI(){
  if(dialog.open){
  $('rewardTitle').textContent=r?.status==='claimed'?'Bravo ! Récompense reçue':done?'Puzzle terminé !':'Récompense du puzzle';
  $('rewardDifficulty').textContent=rewardDifficulty().toLocaleString('fr-FR')+' pièces';
- $('rewardAmounts').textContent=rewardText(amount,'\n');
+ $('rewardAmounts').textContent=(legacyNoReward||r?.status==='legacy_disabled'||oldCompleted)?'Aucun gain supplémentaire':rewardText(amount,'\n');
  $('rewardResult').textContent=status;$('rewardResult').className=kind;
  $('rewardRetry').hidden=!retry;$('rewardRetry').disabled=!!r?.claimPending
  }
@@ -200,41 +203,41 @@ $('rewardButton').onclick=openRewardDialog;$('rewardClose').onclick=()=>$('rewar
 $('rewardRetry').onclick=()=>{if(!rewardRun)return;if(done)claimReward();else ensureRewardStart(rewardRun)};
 $('count').addEventListener('change',updateRewardUI);$('galleryCount').addEventListener('change',updateGalleryReward);
 function rewardUUID(){if(crypto.randomUUID)return crypto.randomUUID();const bytes=crypto.getRandomValues(new Uint8Array(16));bytes[6]=(bytes[6]&15)|64;bytes[8]=(bytes[8]&63)|128;const h=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20)}
-function snapshotReward(){if(!rewardRun)return null;return {id:rewardRun.id,count:rewardRun.count,status:rewardRun.status,awarded:rewardRun.awarded||null}}
+function snapshotReward(){if(!rewardRun)return null;return {id:rewardRun.id,count:rewardRun.count,status:rewardRun.status,awarded:rewardRun.awarded||null,offer:rewardRun.offer||null}}
 function isCurrentReward(run){return !!playerId&&rewardRun===run&&run.account===playerId&&run.revision===gameRevision}
 function acceptReward(run,data){
  run.status='claimed';run.awarded={points:Number(data.points),boosters:Number(data.boosters),miracle_draws:Number(data.miracle_draws)};
  if(isCurrentReward(run)){clearTimeout(rewardTimer);updateRewardUI();message('🏆 Récompense BOTM créditée : '+rewardText(run.awarded),'good');scheduleSave()}
 }
 function initializeRewards(saved){
- clearTimeout(rewardTimer);rewardRun=null;oldCompleted=!!saved&&done&&!saved.rewardRun;
+ clearTimeout(rewardTimer);rewardRun=null;oldCompleted=!!saved&&done&&!saved.rewardRun;legacyNoReward=!!saved&&!allowed.includes(pieces.length)&&!saved.rewardRun;
  const existing=saved?.rewardRun;
  if(existing&&existing.count===pieces.length&&typeof existing.id==='string'&&/^[0-9a-f-]{36}$/i.test(existing.id)){
-   rewardRun={id:existing.id,count:pieces.length,account:playerId,revision:gameRevision,status:existing.status==='claimed'?'claimed':existing.status==='canceled'?'canceled':'new',awarded:existing.awarded||null}
- }else if(!oldCompleted&&playerId){rewardRun={id:rewardUUID(),count:pieces.length,account:playerId,revision:gameRevision,status:'new',awarded:null}}
+   rewardRun={id:existing.id,count:pieces.length,account:playerId,revision:gameRevision,status:existing.status==='claimed'?'claimed':existing.status==='canceled'?'canceled':existing.status==='legacy_disabled'?'legacy_disabled':'new',awarded:existing.awarded||null,offer:existing.offer||LEGACY_REWARDS[pieces.length]||REWARDS[pieces.length]}
+ }else if(!oldCompleted&&!legacyNoReward&&playerId){rewardRun={id:rewardUUID(),count:pieces.length,account:playerId,revision:gameRevision,status:'new',awarded:null,offer:REWARDS[pieces.length]}}
  updateRewardUI();
- if(rewardRun&&rewardClient){if(done&&rewardRun.status!=='claimed'&&rewardRun.status!=='canceled')claimReward();else if(!done)ensureRewardStart(rewardRun)}
+ if(rewardRun&&rewardClient){if(done&&rewardRun.status!=='claimed'&&rewardRun.status!=='canceled'&&rewardRun.status!=='legacy_disabled')claimReward();else if(!done)ensureRewardStart(rewardRun)}
 }
 async function ensureRewardStart(run){
  if(!run||!rewardClient||!isCurrentReward(run))return false;
  if(run.status==='active'||run.status==='wait')return true;
- if(run.status==='claimed'||run.status==='canceled')return false;
+ if(run.status==='claimed'||run.status==='canceled'||run.status==='legacy_disabled')return false;
  if(run.startPromise)return run.startPromise;
  run.startPromise=rewardStartQueue.then(async()=>{
    if(!isCurrentReward(run))return false;
    try{const {data,error}=await rewardClient.rpc('botm_puzzle_start',{p_run_id:run.id,p_piece_count:run.count});if(error)throw error;
      if(!isCurrentReward(run))return false;
      if(data?.status==='already_claimed'){acceptReward(run,data);return false}
-     if(data?.status==='canceled'){run.status='canceled';updateRewardUI();scheduleSave();return false}
+     if(data?.status==='canceled'||data?.status==='legacy_disabled'){run.status=data.status;updateRewardUI();scheduleSave();return false}
      if(data?.status!=='active')throw Error('Réponse BOTM invalide');
-     run.status='active';updateRewardUI();scheduleSave();return true
+     run.status='active';run.offer={points:Number(data.points),boosters:Number(data.boosters),miracle_draws:Number(data.miracle_draws)};updateRewardUI();scheduleSave();return true
    }catch(err){if(isCurrentReward(run)){run.status='error';updateRewardUI();scheduleSave();console.warn('Enregistrement puzzle BOTM:',err)}return false}
  });
  rewardStartQueue=run.startPromise.catch(()=>false);
  try{return await run.startPromise}finally{run.startPromise=null}
 }
 async function claimReward(){
- const run=rewardRun;if(!isCurrentReward(run||{})||!done||!rewardClient||run.claimPending||run.status==='claimed'||run.status==='canceled')return;
+ const run=rewardRun;if(!isCurrentReward(run||{})||!done||!rewardClient||run.claimPending||run.status==='claimed'||run.status==='canceled'||run.status==='legacy_disabled')return;
  run.claimPending=true;updateRewardUI();
  try{
    if(!await ensureRewardStart(run)||!isCurrentReward(run))return;
@@ -256,7 +259,7 @@ function mayReplacePuzzle(){
  if(!playerId||loading||building)return false;
  if(rewardRun?.claimPending){message('Attribution de la récompense en cours. Patientez un instant.');return false}
  if(!pieces.length)return true;
- if(done&&rewardRun&&!['claimed','canceled'].includes(rewardRun.status)){
+ if(done&&rewardRun&&!['claimed','canceled','legacy_disabled'].includes(rewardRun.status)){
    return confirm('La récompense de ce puzzle n’est pas encore créditée. En commençant une nouvelle partie vous renoncez à cette récompense. Continuer ?')
  }
  return confirm('Remplacer le puzzle en cours sur cet appareil ?')
@@ -279,7 +282,7 @@ function yieldUI(){return new Promise(resolve=>setTimeout(resolve,0))}
 async function createPieces(saved){
  if(building)return;building=true;document.body.classList.add('building');gameRevision++;saveImageDirty=true;clearTimeout(saveTimer);drag=null;pan=null;boardTouches.clear();pinch=null;multiTouch=false;groupCache=null;ghost.style.display='none';flash=null;selected=null;trayNodes.clear();trayIds=[];track.replaceChildren();
  try{message('Préparation du puzzle…');
- const n=saved?.count||Number($('count').value);[cols,rows]=saved?[saved.cols,saved.rows]:dimensions(n,img.width/img.height);
+ const n=saved?.count||Number($('count').value);if(!(saved?restoreAllowed:allowed).includes(n))throw Error('Nombre de pièces non autorisé');[cols,rows]=saved?[saved.cols,saved.rows]:dimensions(n,img.width/img.height);
  // Keep original aspect ratio. Choose exact factor pair with the most square cells.
  const ratio=img.width/img.height;W=Math.min(2200,2200*ratio);H=W/ratio;w=W/cols;h=H/rows;
  hor=saved?.hor||Array.from({length:rows-1},()=>Array.from({length:cols},()=>Math.random()<.5?-1:1));
@@ -306,10 +309,10 @@ async function createPieces(saved){
  // Restore independent movable clusters as well as validated pieces.
  for(const item of saved?.looseGroups||[]){const ids=item.ids.filter(id=>pieces[id]&&!pieces[id].placed&&!pieces[id].group);if(!ids.length||!Number.isFinite(item.dx)||!Number.isFinite(item.dy))continue;const g={ids,dx:item.dx,dy:item.dy};looseGroups.push(g);for(const id of ids)pieces[id].group=g}
  order=saved?.order||shuffle(pieces.map(p=>p.id));selected=null;activeTray=saved?.activeTray||0;edgeOnly=!!saved?.edgeOnly;grid=!!saved?.grid;elapsed=saved?.elapsed||0;startTime=Date.now();done=pieces.every(p=>p.placed);
- $('empty').hidden=true;$('original').src=imageData;$('count').value=n;
+ $('empty').hidden=true;$('original').src=imageData;$('count').value=allowed.includes(n)?n:400;
  for(const id of ['restart','show','grid','minus','fit','plus','edges'])$(id).disabled=false;
  $('grid').classList.toggle('active',grid);$('grid').setAttribute('aria-pressed',grid);$('edges').classList.toggle('active',edgeOnly);$('edges').setAttribute('aria-pressed',edgeOnly);syncQuickEdges();closeMobileMenu();
- resetLockedLayer();building=false;document.body.classList.remove('building');fit();renderTray(true);initializeRewards(saved);update();message(done?'Puzzle terminé !':'Posez et assemblez librement les pièces. Elles s’aimantent à leurs voisines ou à leur emplacement final.');scheduleSave()
+ resetLockedLayer();building=false;document.body.classList.remove('building');size();fit();renderTray(true);initializeRewards(saved);update();message(done?'Puzzle terminé !':'Posez et assemblez librement les pièces. Elles s’aimantent à leurs voisines ou à leur emplacement final.');scheduleSave()
  }finally{building=false;document.body.classList.remove('building')}
 }
 function visible(p){return !p.placed&&!p.group&&p.tray===activeTray&&(!edgeOnly||p.edge)}
@@ -335,10 +338,14 @@ function renderTray(reset=false){
 }
 strip.addEventListener('scroll',queueTray,{passive:true});
 function size(){const dpr=Math.min(devicePixelRatio||1,2),cw=board.clientWidth,ch=board.clientHeight;const changed=cw!==boardCssW||ch!==boardCssH;boardCssW=cw;boardCssH=ch;if(board.width!==Math.round(cw*dpr))board.width=Math.round(cw*dpr);if(board.height!==Math.round(ch*dpr))board.height=Math.round(ch*dpr);draw();return changed}
-function fittedScale(cw,ch){return Math.max(.001,Math.min((cw-(isMobileLayout()?18:36))/W,(ch-26)/H))}
+function fittedScale(cw,ch){
+ const marginX=Math.max(12,cw*.04),marginY=Math.max(12,ch*.04);
+ const nativeScale=img?Math.min(img.width/W,img.height/H):1;
+ return Math.max(.001,Math.min(Math.max(1,cw-2*marginX)/W,Math.max(1,ch-2*marginY)/H,nativeScale))
+}
 function fit(){if(!pieces.length||building)return;const cw=board.clientWidth,ch=board.clientHeight;baseScale=fittedScale(cw,ch);scale=Math.max(.001,baseScale);ox=(cw-W*scale)/2;oy=(ch-H*scale)/2;draw();zoomLabel()}
 function zoomLabel(){$('fit').textContent=Math.round(scale/baseScale*100)+' %'}
-function zoom(f,cx=board.clientWidth/2,cy=board.clientHeight/2){if(!pieces.length||building)return;let next=Math.max(baseScale*.65,Math.min(baseScale*8,scale*f));ox=cx-(cx-ox)*next/scale;oy=cy-(cy-oy)*next/scale;scale=next;zoomLabel();draw()}
+function zoom(f,cx=board.clientWidth/2,cy=board.clientHeight/2){if(!pieces.length||building)return;let next=Math.max(baseScale*.25,Math.min(baseScale*8,scale*f));ox=cx-(cx-ox)*next/scale;oy=cy-(cy-oy)*next/scale;scale=next;zoomLabel();draw()}
 function resetLockedLayer(){lockedCanvas.width=Math.ceil(W);lockedCanvas.height=Math.ceil(H);lockedCtx.setTransform(lockedCanvas.width/W,0,0,lockedCanvas.height/H,0,0);for(const p of pieces)if(p.placed)lockedCtx.drawImage(p.bitmap,p.x-p.pad,p.y-p.pad)}
 function groupBitmap(g){if(groupCache?.group===g&&groupCache.count===g.ids.length)return groupCache;let left=Infinity,top=Infinity,right=-Infinity,bottom=-Infinity;for(const id of g.ids){const p=pieces[id];left=Math.min(left,p.x-p.pad);top=Math.min(top,p.y-p.pad);right=Math.max(right,p.x-p.pad+p.bitmap.width);bottom=Math.max(bottom,p.y-p.pad+p.bitmap.height)}
  const c=document.createElement('canvas');c.width=Math.ceil(right-left);c.height=Math.ceil(bottom-top);const a=c.getContext('2d');for(const id of g.ids){const p=pieces[id];a.drawImage(p.bitmap,p.x-p.pad-left,p.y-p.pad-top)}groupCache={group:g,count:g.ids.length,canvas:c,left,top};return groupCache}
@@ -421,7 +428,7 @@ window.addEventListener('pointermove',onMove);window.addEventListener('pointerup
 const boardTouches=new Map();let pinch=null,multiTouch=false;
 function pinchPoints(){const [a,b]=[...boardTouches.values()],r=board.getBoundingClientRect();return {x:(a.x+b.x)/2-r.left,y:(a.y+b.y)/2-r.top,d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))}}
 function startPinch(){const q=pinchPoints();pinch={d:q.d,scale,worldX:(q.x-ox)/scale,worldY:(q.y-oy)/scale};multiTouch=true}
-function movePinch(){if(!pinch||boardTouches.size<2)return;const q=pinchPoints(),next=Math.max(baseScale*.65,Math.min(baseScale*8,pinch.scale*q.d/pinch.d));scale=next;ox=q.x-pinch.worldX*next;oy=q.y-pinch.worldY*next;zoomLabel();draw()}
+function movePinch(){if(!pinch||boardTouches.size<2)return;const q=pinchPoints(),next=Math.max(baseScale*.25,Math.min(baseScale*8,pinch.scale*q.d/pinch.d));scale=next;ox=q.x-pinch.worldX*next;oy=q.y-pinch.worldY*next;zoomLabel();draw()}
 function endTouch(e){
  if(e.pointerType!=='touch'||!boardTouches.has(e.pointerId))return false;
  boardTouches.delete(e.pointerId);if(!multiTouch)return false;
@@ -555,13 +562,13 @@ async function save(){
  if(revision===gameRevision&&account===playerId){if(dirty)saveImageDirty=false;$('save').textContent='✓ Sauvegardé'}
  }catch(e){$('save').textContent='Échec de sauvegarde'}finally{saveInProgress=false;if(saveAgain){saveAgain=false;scheduleSave()}}
 }
-async function restore(){const account=playerId;try{const db=await dbPromise;if(!account||account!==playerId)return;const [s,storedImage]=await new Promise((resolve,reject)=>{const tx=db.transaction('games'),store=tx.objectStore('games'),r=store.get('player:'+account),im=store.get('image:'+account);tx.oncomplete=()=>resolve([r.result,im.result]);tx.onerror=()=>reject(tx.error)});if(s&&!pieces.length&&!loading&&allowed.includes(s.count)){const savedImage=s.imageData||storedImage;if(!savedImage)throw Error('Image de sauvegarde absente');const im=await decode(savedImage);if(account===playerId&&!pieces.length&&!loading){img=im;imageData=savedImage;sourceName=s.sourceName||'Puzzle sauvegardé';sourceKind=s.sourceKind||'private';$('sourceName').textContent=sourceName;await createPieces(s);saveImageDirty=!!s.imageData;message('Votre puzzle sauvegardé a été restauré.','good')}}}catch(e){$('save').textContent='Sauvegarde indisponible'}finally{ready=!!playerId;if(ready&&pieces.length)scheduleSave()}}
+async function restore(){const account=playerId;try{const db=await dbPromise;if(!account||account!==playerId)return;const [s,storedImage]=await new Promise((resolve,reject)=>{const tx=db.transaction('games'),store=tx.objectStore('games'),r=store.get('player:'+account),im=store.get('image:'+account);tx.oncomplete=()=>resolve([r.result,im.result]);tx.onerror=()=>reject(tx.error)});if(s&&!pieces.length&&!loading&&restoreAllowed.includes(s.count)){const savedImage=s.imageData||storedImage;if(!savedImage)throw Error('Image de sauvegarde absente');const im=await decode(savedImage);if(account===playerId&&!pieces.length&&!loading){img=im;imageData=savedImage;sourceName=s.sourceName||'Puzzle sauvegardé';sourceKind=s.sourceKind||'private';$('sourceName').textContent=sourceName;await createPieces(s);saveImageDirty=!!s.imageData;message('Votre puzzle sauvegardé a été restauré.','good')}}}catch(e){$('save').textContent='Sauvegarde indisponible'}finally{ready=!!playerId;if(ready&&pieces.length)scheduleSave()}}
 setInterval(()=>{if(!done)save()},10000);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 new ResizeObserver(()=>{
  const oldW=boardCssW,oldH=boardCssH,oldBase=baseScale,oldScale=scale,worldX=(oldW/2-ox)/oldScale,worldY=(oldH/2-oy)/oldScale;
  if(size()&&pieces.length&&!building){
   const wasFit=Math.abs(oldScale/oldBase-1)<.01&&Math.abs(worldX-W/2)<2&&Math.abs(worldY-H/2)<2;
-  if(!oldW||!oldH||wasFit)fit();else{baseScale=fittedScale(board.clientWidth,board.clientHeight);scale=Math.max(baseScale*.65,Math.min(baseScale*8,oldScale/oldBase*baseScale));ox=board.clientWidth/2-worldX*scale;oy=board.clientHeight/2-worldY*scale;zoomLabel();draw()}
+  if(!oldW||!oldH||wasFit)fit();else{baseScale=fittedScale(board.clientWidth,board.clientHeight);scale=Math.max(baseScale*.25,Math.min(baseScale*8,oldScale/oldBase*baseScale));ox=board.clientWidth/2-worldX*scale;oy=board.clientHeight/2-worldY*scale;zoomLabel();draw()}
  }queueTray()
 }).observe($('stage'));window.addEventListener('resize',()=>{track.style.width=(trayIds.length*slotSize()+8)+'px';queueTray()});size();renderTray();
 async function connectBOTM(){
