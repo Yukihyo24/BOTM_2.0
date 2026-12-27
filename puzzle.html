@@ -33,18 +33,104 @@ dialog{background:#0a102a;color:var(--text);border:1px solid #62428e;border-radi
 .building header,.building footer{pointer-events:none;opacity:.65}.building #board{cursor:wait}#ghost{will-change:transform}
 .reward-button{border-color:#7650e8;color:#e3d6ff;background:#241848;font-size:12px;max-width:100%;white-space:normal}.reward-button.claimed{border-color:#378b62;background:#183c2d;color:#b5ffce}
 #rewardDialog{width:min(420px,94vw);text-align:center;padding:22px}#rewardDialog h2{margin:8px 0 4px;color:#c7a6ff}#rewardDialog p{color:var(--muted);margin:8px 0 12px}#rewardAmounts{font-size:18px;font-weight:700;color:#f7f8ff;background:#181239;border:1px solid #5b408c;padding:15px 10px;border-radius:12px;margin:12px 0;white-space:pre-line}#rewardResult{min-height:40px}#rewardResult.ok{color:#b5ffce}#rewardResult.warn{color:#ffdc91}#rewardResult.bad{color:#ff9eae}.reward-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}#galleryReward{color:#c7a6ff;font-size:12px}
+
+/* Responsive side navigation: the playing board keeps the full mobile width. */
+body{height:100vh;height:100dvh;min-height:0;overscroll-behavior:none}
+header.topbar{flex:none;min-height:54px;padding:6px 12px;gap:8px;flex-wrap:nowrap}
+.topbar .brand{margin:0}.topbar .stats{margin-left:auto;flex-wrap:nowrap;gap:8px;min-width:0}
+.topbar .progress{min-width:68px;white-space:nowrap;line-height:1;font-size:12px}
+.topbar progress{width:100%;height:5px;margin-top:5px}.topbar #time{white-space:nowrap;font-size:12px}
+.icon-btn{min-width:40px;height:40px;line-height:1;display:grid;place-items:center;flex:none;padding:6px;white-space:nowrap}
+#menuToggle{font-size:22px}.tray-toggle{display:flex;align-items:center;gap:5px}.tray-toggle span{font-size:12px}
+#workspace{display:flex;flex:1;min-height:0;min-width:0;position:relative;overflow:hidden}
+#sideMenu{width:192px;flex:0 0 192px;min-height:0;overflow-y:auto;overflow-x:hidden;background:linear-gradient(180deg,#0d1332,#080d22);border-right:1px solid #49366e;padding:12px 10px;display:flex;flex-direction:column;gap:12px;z-index:5}
+.side-heading{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#d7c3ff}
+#menuClose{width:30px;height:30px;padding:4px;flex:none}
+#sourceName{display:block;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.3}
+#sourceName:empty{display:none}.side-section{display:flex;flex-direction:column;gap:6px;border-bottom:1px solid #32264f;padding-bottom:12px}
+.side-section:last-child{border-bottom:0}.side-section h3{margin:0 0 3px;color:#a8a2cb;font-size:11px;text-transform:uppercase;letter-spacing:.07em}
+.side-section .controls,.side-section .sort{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.side-section button,.side-section select,.side-section .file{width:100%;min-height:38px;white-space:normal;text-align:center;padding:8px 7px}
+.side-section #save{margin-top:3px;text-align:center}.side-section .reward-button{font-size:12px}
+#menuBackdrop{display:none}.menu-collapsed #sideMenu{display:none}
+#stage{min-width:0;min-height:0;flex:1;position:relative;touch-action:none}
+.zoom-tools{position:absolute;z-index:3;top:8px;right:8px;display:flex;flex-direction:column-reverse;gap:4px;pointer-events:none}
+.zoom-tools button{pointer-events:auto;background:#111633ee;min-width:43px;min-height:40px;padding:5px 6px;font-size:18px;box-shadow:0 4px 12px #0005}
+.zoom-tools #fit{font-size:11px;font-weight:650;color:#d8c6ff}
+.status{bottom:8px;left:8px;max-width:calc(100% - 16px);font-size:12px;padding:5px 8px}
+#trayFooter{padding:5px 10px 6px;padding-bottom:max(6px,env(safe-area-inset-bottom))}
+#trayFooter .traytop{gap:6px;flex-wrap:nowrap;margin:0 0 4px;align-items:center}
+#tabs{flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;scrollbar-width:none;gap:5px}
+#tabs::-webkit-scrollbar{display:none}
+#tabs button{flex:none;white-space:nowrap;min-height:32px;padding:5px 9px}
+#quickEdges{min-height:32px;flex:none;padding:4px 8px;font-size:12px}
+#trayFooter .strip{height:136px}
+.tray-hidden #trayFooter{display:none}
+.empty{padding:12px}.empty-actions{flex-wrap:wrap}
+.building #sideMenu{pointer-events:none;opacity:.65}
+@media(max-width:900px){
+ header.topbar{min-height:49px;gap:6px;padding:4px 6px;padding-top:max(4px,env(safe-area-inset-top))}
+ .topbar .brand,.topbar .home-link span{display:none}
+ .topbar .home-link{min-width:30px;justify-content:center}.topbar .home-link img{width:27px;height:27px}
+ .topbar .stats{gap:6px;justify-content:flex-end;flex:1}
+ .topbar .icon-btn{min-width:39px;height:39px;font-size:16px}
+ .topbar #menuToggle{font-size:21px}
+ #sideMenu{position:absolute;top:0;bottom:0;left:0;width:min(270px,85vw);flex:none;z-index:9;transform:translateX(-104%);visibility:hidden;transition:transform .16s ease,visibility .16s}
+ .menu-open #sideMenu{transform:translateX(0);visibility:visible}
+ .menu-collapsed #sideMenu{display:flex}
+ #menuBackdrop{position:absolute;inset:0;background:#0009;z-index:8}
+ .menu-open #menuBackdrop:not([hidden]){display:block}
+ #sideMenu .side-section button,#sideMenu .side-section select,#sideMenu .file{min-height:43px;font-size:14px}
+ .zoom-tools{right:5px;top:5px}.zoom-tools button{min-width:40px;min-height:40px}
+ #trayFooter{padding-left:4px;padding-right:4px}
+ #trayFooter .strip{height:120px}.tile{width:100px;height:100px}
+ #trayFooter .nav{min-width:26px;padding:0 4px;font-size:23px}
+ #tabs button{font-size:12px;min-height:34px}
+ #quickEdges{min-height:34px}
+ #quickEdges span{display:inline}
+ .tray-toggle span{font-size:11px}
+ .status{font-size:11px;bottom:4px;max-width:calc(100% - 8px);left:4px}
+ .empty h2{font-size:18px}.empty-actions button{min-height:40px;font-size:13px}
+}
+@media(max-width:350px){.tray-toggle span{display:none}}
+@media(max-height:550px) and (max-width:1100px){
+ header.topbar{min-height:43px;padding-top:3px;padding-bottom:3px}
+ .topbar .icon-btn{height:36px}
+ #trayFooter .strip{height:88px}.tile{width:76px;height:76px}
+ #tabs button,#quickEdges{min-height:28px;padding-top:3px;padding-bottom:3px}
+ .status{font-size:10px;max-width:80%}
+}
+@media(prefers-reduced-motion:reduce){#sideMenu{transition:none}}
 </style>
 </head>
 <body>
-<header>
-<a class="home-link" href="./index.html" title="Retour à l’accueil BOTM"><img src="./assets/botm-logo-mark.png" alt=""> BOTM</a><div class="brand">Atelier <span>Puzzle</span></div>
-<div class="controls"><button id="openGallery" class="primary" disabled>Galerie BOTM</button><label class="file">Importer une image privée<input id="file" type="file" accept="image/*" hidden disabled></label><select id="count" aria-label="Nombre de pièces"><option value="100">100 pièces</option><option value="200">200 pièces</option><option value="400">400 pièces</option><option value="500">500 pièces</option><option value="800">800 pièces</option><option value="1000">1 000 pièces</option></select><button id="restart" class="primary" disabled>Nouveau puzzle</button></div>
-<div class="tools"><button id="show" disabled>Image originale</button><button id="grid" aria-pressed="false" disabled>Grille</button><button id="minus" title="Dézoomer" disabled>−</button><button id="fit" title="Ajuster à l'écran" disabled>100 %</button><button id="plus" title="Zoomer" disabled>+</button></div>
-<div class="stats"><div class="progress"><span id="stats">0 / 0</span><progress id="progress" max="100" value="0"></progress></div><span id="time">00:00</span><span id="sourceName"></span><span id="save">Non démarré</span><button id="rewardButton" class="reward-button" title="Récompenses de la partie">💠 300 points</button></div>
+<header class="topbar">
+  <button id="menuToggle" class="icon-btn" type="button" aria-label="Afficher ou masquer le menu" aria-controls="sideMenu" aria-expanded="false">☰</button>
+  <a class="home-link" href="./index.html" title="Retour à l’accueil BOTM" aria-label="Retour à l’accueil BOTM"><img src="./assets/botm-logo-mark.png" alt=""><span>BOTM</span></a>
+  <div class="brand">Atelier <span>Puzzle</span></div>
+  <div class="stats"><div class="progress"><span id="stats">0 / 0</span><progress id="progress" max="100" value="0"></progress></div><span id="time">00:00</span></div>
+  <button id="quickReward" class="icon-btn" title="Récompenses" aria-label="Récompenses">💠</button>
+  <button id="trayToggle" class="icon-btn tray-toggle" type="button" aria-label="Masquer les pièces" title="Afficher ou masquer les pièces" aria-controls="trayFooter" aria-expanded="true">▤ <span>Pièces</span></button>
 </header>
-<main id="stage"><canvas id="board" aria-label="Plateau de puzzle"></canvas><div class="empty" id="empty"><h2>Choisissez une image pour jouer</h2><div>Choisissez une illustration de la galerie ou une image de votre appareil.</div><div class="empty-actions"><button id="emptyGallery" class="primary" disabled>Choisir une image BOTM</button><button id="emptyImport" disabled>Importer une image personnelle</button></div><p class="source-note">Les images personnelles restent dans votre navigateur.</p></div><div class="status" id="status">Glissez les pièces sur le plateau. Les pièces proches du bon emplacement ou de leurs voisines s’aimantent.</div></main>
-<footer><div class="traytop"><div class="tabs" id="tabs"></div><div class="sort"><button id="edges" aria-pressed="false" disabled>Bordures uniquement</button><select id="target" aria-label="Destination de rangement" disabled><option value="0">Vers : barre principale</option><option value="1">Vers : plateau 1</option><option value="2">Vers : plateau 2</option><option value="3">Vers : plateau 3</option><option value="4">Vers : plateau 4</option></select><button id="move" disabled>Ranger</button></div></div>
-<div class="stripwrap"><button class="nav" id="prev" title="Défiler à gauche">‹</button><div class="strip" id="strip"><span class="noPieces">Les pièces apparaîtront ici.</span></div><button class="nav" id="next" title="Défiler à droite">›</button></div></footer>
+<div id="workspace">
+  <div id="menuBackdrop" hidden></div>
+  <aside id="sideMenu" aria-label="Commandes du puzzle">
+    <div class="side-heading"><strong>Atelier Puzzle</strong><button id="menuClose" aria-label="Fermer le menu" type="button">✕</button></div>
+    <div id="sourceName"></div>
+    <div class="side-section"><div class="controls"><button id="openGallery" class="primary" disabled>Galerie BOTM</button><label class="file">Importer une image privée<input id="file" type="file" accept="image/*" hidden disabled></label><select id="count" aria-label="Nombre de pièces"><option value="100">100 pièces</option><option value="200">200 pièces</option><option value="400">400 pièces</option><option value="500">500 pièces</option><option value="800">800 pièces</option><option value="1000">1 000 pièces</option></select><button id="restart" class="primary" disabled>Nouveau puzzle</button></div></div>
+    <div class="side-section"><h3>Affichage</h3><button id="show" disabled>Image originale</button><button id="grid" aria-pressed="false" disabled>Grille</button></div>
+    <div class="side-section"><h3>Rangement</h3><div class="sort"><button id="edges" aria-pressed="false" disabled>Bordures uniquement</button><select id="target" aria-label="Destination de rangement" disabled><option value="0">Vers : barre principale</option><option value="1">Vers : plateau 1</option><option value="2">Vers : plateau 2</option><option value="3">Vers : plateau 3</option><option value="4">Vers : plateau 4</option></select><button id="move" disabled>Ranger</button></div></div>
+    <div class="side-section"><h3>Récompense</h3><button id="rewardButton" class="reward-button" title="Récompenses de la partie">💠 300 points</button><span id="save">Non démarré</span></div>
+  </aside>
+  <main id="stage"><canvas id="board" aria-label="Plateau de puzzle"></canvas>
+    <div class="empty" id="empty"><h2>Choisissez une image pour jouer</h2><div>Choisissez une illustration de la galerie ou une image de votre appareil.</div><div class="empty-actions"><button id="emptyGallery" class="primary" disabled>Choisir une image BOTM</button><button id="emptyImport" disabled>Importer une image personnelle</button></div><p class="source-note">Les images personnelles restent dans votre navigateur.</p></div><div class="status" id="status">Glissez les pièces ou touchez une pièce puis le plateau. Pincez à deux doigts pour zoomer.</div>
+    <div class="zoom-tools" aria-label="Zoom et recentrage"><button id="minus" aria-label="Dézoomer" title="Dézoomer" disabled>−</button><button id="fit" aria-label="Recentrer et ajuster" title="Ajuster à l'écran" disabled>100 %</button><button id="plus" aria-label="Zoomer" title="Zoomer" disabled>+</button></div>
+  </main>
+</div>
+<footer id="trayFooter">
+  <div class="traytop"><div class="tabs" id="tabs"></div><button id="quickEdges" title="Bordures uniquement" aria-label="Bordures uniquement" aria-pressed="false" disabled>▧ <span>Bords</span></button></div>
+  <div class="stripwrap"><button class="nav" id="prev" title="Défiler à gauche">‹</button><div class="strip" id="strip"><span class="noPieces">Les pièces apparaîtront ici.</span></div><button class="nav" id="next" title="Défiler à droite">›</button></div>
+</footer>
 <canvas id="ghost"></canvas>
 <dialog id="modal"><div class="modalhead"><strong>Image originale</strong><button id="close">Fermer ✕</button></div><img id="original" alt="Image originale du puzzle"></dialog>
 
@@ -71,6 +157,22 @@ let trayIds=[],trayNodes=new Map(),trayRAF=0,paintRAF=0,ghostRAF=0,ghostKey='',g
 let img=null,imageData='',pieces=[],looseGroups=[],order=[],cols=0,rows=0,W=0,H=0,w=0,h=0,hor=[],ver=[],selected=null,activeTray=0,edgeOnly=false,grid=false,scale=1,baseScale=1,ox=0,oy=0,elapsed=0,startTime=0,done=false,drag=null,pan=null,saveTimer,flash=null,flashTimer,ready=false,loading=false,playerId=null,sourceName="",sourceKind="",galleryEntries=[];
 const trayButtons=tabNames.map((name,i)=>{const b=document.createElement('button');b.dataset.tray=i;b.addEventListener('click',()=>{activeTray=i;selected=null;renderTray(true);scheduleSave()});$('tabs').appendChild(b);return b});
 function message(text,kind=''){const e=$('status');e.textContent=text;e.className='status '+kind}
+let mobileMenuOpen=false,desktopMenuCollapsed=false,trayHidden=false;
+function isMobileLayout(){return window.innerWidth<=900}
+function syncSideMenu(){
+ const mobile=isMobileLayout(),opened=mobile?mobileMenuOpen:!desktopMenuCollapsed;
+ document.body.classList.toggle('menu-open',mobile&&mobileMenuOpen);document.body.classList.toggle('menu-collapsed',!mobile&&desktopMenuCollapsed);
+ $('menuBackdrop').hidden=!(mobile&&mobileMenuOpen);$('menuToggle').setAttribute('aria-expanded',opened);$('sideMenu').inert=!opened;
+}
+function toggleSideMenu(force){if(isMobileLayout())mobileMenuOpen=force??!mobileMenuOpen;else desktopMenuCollapsed=!(force??desktopMenuCollapsed);syncSideMenu()}
+$('menuToggle').onclick=()=>toggleSideMenu();$('menuClose').onclick=()=>toggleSideMenu(false);$('menuBackdrop').onclick=()=>toggleSideMenu(false);
+function closeMobileMenu(){if(isMobileLayout()&&mobileMenuOpen)toggleSideMenu(false)}
+$('quickReward').onclick=()=>{closeMobileMenu();openRewardDialog()};
+$('trayToggle').onclick=()=>{trayHidden=!trayHidden;document.body.classList.toggle('tray-hidden',trayHidden);$('trayToggle').setAttribute('aria-expanded',!trayHidden);$('trayToggle').setAttribute('aria-label',trayHidden?'Afficher les pièces':'Masquer les pièces');$('trayToggle').classList.toggle('active',trayHidden);if(!trayHidden)queueTray()};
+$('quickEdges').onclick=()=>{$('edges').click()};
+function syncQuickEdges(){$('quickEdges').disabled=$('edges').disabled;$('quickEdges').classList.toggle('active',edgeOnly);$('quickEdges').setAttribute('aria-pressed',edgeOnly)}
+syncSideMenu();
+window.addEventListener('resize',()=>{syncSideMenu()});
 function rewardText(r,sep=' + '){if(!r)return '';const a=[Number(r.points||0).toLocaleString('fr-FR')+' points'];if(r.boosters)a.push(r.boosters+' booster'+(r.boosters>1?'s':''));if(r.miracle_draws)a.push(r.miracle_draws+' pioche'+(r.miracle_draws>1?'s':'')+' miracle'+(r.miracle_draws>1?'s':''));return a.join(sep)}
 function rewardDifficulty(){return pieces.length||Number($('count').value)}
 function updateGalleryReward(){$('galleryReward').textContent='Récompense à la fin : '+rewardText(REWARDS[Number($('galleryCount').value)])}
@@ -84,7 +186,7 @@ function updateRewardUI(){
  else if(r?.status==='wait'){const seconds=Math.max(0,Math.ceil((r.retryAt-Date.now())/1000));short='⏳ Récompense en attente';status='Puzzle terminé ! Attribution automatique dans environ '+seconds+' s (délai minimal serveur).';kind='warn';retry=seconds===0}
  else if(r?.status==='error'){short='⚠ Récompense à vérifier';status=done?'Puzzle terminé. La récompense n’a pas encore été confirmée. Réessayez lorsque la connexion est disponible.':'Enregistrement BOTM momentanément indisponible. Vous pouvez continuer à jouer et réessayer.';kind='bad';retry=true}
  else if(done&&r){short='Récompense à récupérer';status='Puzzle terminé ! Récupération du gain en cours…';retry=true}
- if(button.textContent!==short)button.textContent=short;button.classList.toggle('claimed',r?.status==='claimed');
+ if(button.textContent!==short)button.textContent=short;button.classList.toggle('claimed',r?.status==='claimed');$('quickReward').classList.toggle('active',r?.status==='claimed');
  if(dialog.open){
  $('rewardTitle').textContent=r?.status==='claimed'?'Bravo ! Récompense reçue':done?'Puzzle terminé !':'Récompense du puzzle';
  $('rewardDifficulty').textContent=rewardDifficulty().toLocaleString('fr-FR')+' pièces';
@@ -175,7 +277,7 @@ function dimensions(n,aspect){let best=Infinity,result;for(let i=1;i<=n;i++)if(n
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function yieldUI(){return new Promise(resolve=>setTimeout(resolve,0))}
 async function createPieces(saved){
- if(building)return;building=true;document.body.classList.add('building');gameRevision++;saveImageDirty=true;clearTimeout(saveTimer);drag=null;pan=null;groupCache=null;ghost.style.display='none';flash=null;selected=null;trayNodes.clear();trayIds=[];track.replaceChildren();
+ if(building)return;building=true;document.body.classList.add('building');gameRevision++;saveImageDirty=true;clearTimeout(saveTimer);drag=null;pan=null;boardTouches.clear();pinch=null;multiTouch=false;groupCache=null;ghost.style.display='none';flash=null;selected=null;trayNodes.clear();trayIds=[];track.replaceChildren();
  try{message('Préparation du puzzle…');
  const n=saved?.count||Number($('count').value);[cols,rows]=saved?[saved.cols,saved.rows]:dimensions(n,img.width/img.height);
  // Keep original aspect ratio. Choose exact factor pair with the most square cells.
@@ -206,14 +308,14 @@ async function createPieces(saved){
  order=saved?.order||shuffle(pieces.map(p=>p.id));selected=null;activeTray=saved?.activeTray||0;edgeOnly=!!saved?.edgeOnly;grid=!!saved?.grid;elapsed=saved?.elapsed||0;startTime=Date.now();done=pieces.every(p=>p.placed);
  $('empty').hidden=true;$('original').src=imageData;$('count').value=n;
  for(const id of ['restart','show','grid','minus','fit','plus','edges'])$(id).disabled=false;
- $('grid').classList.toggle('active',grid);$('grid').setAttribute('aria-pressed',grid);$('edges').classList.toggle('active',edgeOnly);$('edges').setAttribute('aria-pressed',edgeOnly);
+ $('grid').classList.toggle('active',grid);$('grid').setAttribute('aria-pressed',grid);$('edges').classList.toggle('active',edgeOnly);$('edges').setAttribute('aria-pressed',edgeOnly);syncQuickEdges();closeMobileMenu();
  resetLockedLayer();building=false;document.body.classList.remove('building');fit();renderTray(true);initializeRewards(saved);update();message(done?'Puzzle terminé !':'Posez et assemblez librement les pièces. Elles s’aimantent à leurs voisines ou à leur emplacement final.');scheduleSave()
  }finally{building=false;document.body.classList.remove('building')}
 }
 function visible(p){return !p.placed&&!p.group&&p.tray===activeTray&&(!edgeOnly||p.edge)}
 function syncSelection(){for(const [id,b] of trayNodes){const on=id===selected;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',on)}$('target').disabled=selected===null;$('move').disabled=selected===null;board.classList.toggle('placing',selected!==null&&!pieces[selected]?.group)}
 function refreshTabs(){const counts=[0,0,0,0,0];for(const p of pieces)if(!p.placed&&!p.group)counts[p.tray]++;trayButtons.forEach((b,i)=>{const label=tabNames[i]+' · '+counts[i];if(b.textContent!==label)b.textContent=label;b.classList.toggle('active',i===activeTray);b.setAttribute('aria-pressed',i===activeTray)})}
-function slotSize(){return (window.innerWidth<=800?88:114)+6}
+function slotSize(){return (window.innerWidth<=1100&&window.innerHeight<=550?76:window.innerWidth<=900?100:114)+6}
 function makeTile(id){const p=pieces[id],button=document.createElement('button');button.className='tile';button.dataset.id=id;button.setAttribute('aria-label','Sélectionner la pièce '+(id+1));button.setAttribute('aria-pressed',false);
  const thumb=document.createElement('canvas');thumb.width=thumb.height=128;const tc=thumb.getContext('2d'),b=p.bitmap,ratio=Math.min(118/b.width,118/b.height);tc.drawImage(b,(128-b.width*ratio)/2,(128-b.height*ratio)/2,b.width*ratio,b.height*ratio);button.append(thumb);
  button.addEventListener('pointerdown',e=>beginDrag(e,p));button.addEventListener('click',e=>{if(e.detail===0){selected=p.id;syncSelection()}});return button}
@@ -233,7 +335,8 @@ function renderTray(reset=false){
 }
 strip.addEventListener('scroll',queueTray,{passive:true});
 function size(){const dpr=Math.min(devicePixelRatio||1,2),cw=board.clientWidth,ch=board.clientHeight;const changed=cw!==boardCssW||ch!==boardCssH;boardCssW=cw;boardCssH=ch;if(board.width!==Math.round(cw*dpr))board.width=Math.round(cw*dpr);if(board.height!==Math.round(ch*dpr))board.height=Math.round(ch*dpr);draw();return changed}
-function fit(){if(!pieces.length||building)return;const cw=board.clientWidth,ch=board.clientHeight;baseScale=Math.min((cw-44)/W,(ch-40)/H);scale=Math.max(.001,baseScale);ox=(cw-W*scale)/2;oy=(ch-H*scale)/2;draw();zoomLabel()}
+function fittedScale(cw,ch){return Math.max(.001,Math.min((cw-(isMobileLayout()?18:36))/W,(ch-26)/H))}
+function fit(){if(!pieces.length||building)return;const cw=board.clientWidth,ch=board.clientHeight;baseScale=fittedScale(cw,ch);scale=Math.max(.001,baseScale);ox=(cw-W*scale)/2;oy=(ch-H*scale)/2;draw();zoomLabel()}
 function zoomLabel(){$('fit').textContent=Math.round(scale/baseScale*100)+' %'}
 function zoom(f,cx=board.clientWidth/2,cy=board.clientHeight/2){if(!pieces.length||building)return;let next=Math.max(baseScale*.65,Math.min(baseScale*8,scale*f));ox=cx-(cx-ox)*next/scale;oy=cy-(cy-oy)*next/scale;scale=next;zoomLabel();draw()}
 function resetLockedLayer(){lockedCanvas.width=Math.ceil(W);lockedCanvas.height=Math.ceil(H);lockedCtx.setTransform(lockedCanvas.width/W,0,0,lockedCanvas.height/H,0,0);for(const p of pieces)if(p.placed)lockedCtx.drawImage(p.bitmap,p.x-p.pad,p.y-p.pad)}
@@ -252,7 +355,7 @@ function paintBoard(){
 
  if(flash&&!done){for(const id of flash.ids){const p=pieces[id];if(!p.placed&&!p.group)continue;ctx.save();ctx.translate(p.x+(p.group?.dx||0)-p.pad,p.y+(p.group?.dy||0)-p.pad);ctx.strokeStyle='#8effc7';ctx.lineWidth=3/scale;ctx.stroke(p.path);ctx.restore()}}
 }
-function beginDrag(e,p){if(e.button!==0||loading||building)return;ghostKey='';selected=p.id;syncSelection();drag={p,id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};if(e.pointerType==='mouse')e.preventDefault()}
+function beginDrag(e,p){if(e.button!==0||loading||building)return;ghostKey='';const previousSelected=selected;selected=p.id;syncSelection();drag={p,id:e.pointerId,x:e.clientX,y:e.clientY,moved:false,previousSelected};if(e.pointerType==='mouse')e.preventDefault()}
 function ghostAt(p,x,y){ghostPending={p,x,y};if(!ghostRAF)ghostRAF=requestAnimationFrame(paintGhost)}
 function paintGhost(){ghostRAF=0;if(!drag||!ghostPending)return;const {p,x,y}=ghostPending,b=p.bitmap,sw=b.width*scale,sh=b.height*scale,key=p.id+':'+scale;
  if(key!==ghostKey){ghostKey=key;const dpr=Math.min(devicePixelRatio||1,2);ghost.width=Math.max(1,Math.ceil(sw*dpr));ghost.height=Math.max(1,Math.ceil(sh*dpr));gc.drawImage(b,0,0,ghost.width,ghost.height);ghost.style.width=sw+'px';ghost.style.height=sh+'px';ghost.style.left='0';ghost.style.top='0'}
@@ -309,20 +412,35 @@ function hitPiece(a){
  if(x>=0&&y>=0&&x<p.bitmap.width&&y<p.bitmap.height&&p.bitmap.getContext('2d').isPointInPath(p.path,x,y))return p}}
  return null
 }
-function endDrag(e){if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;ghostPending=null;ghost.style.display='none';queueTray();trayButtons.forEach(b=>b.classList.remove('drop'));if(!d.moved){message('Pièce sélectionnée. Cliquez où vous voulez la poser sur le plateau.');return}
- if(e.type==='pointercancel')return;
+function endDrag(e){if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;ghostPending=null;ghost.style.display='none';queueTray();trayButtons.forEach(b=>b.classList.remove('drop'));if(e.type==='pointercancel'){selected=d.previousSelected;syncSelection();return}if(!d.moved){message('Pièce sélectionnée. Appuyez ou cliquez où vous voulez la poser.');return}
  const dest=targetTab(e.clientX,e.clientY),r=board.getBoundingClientRect();
  if(dest!==null)moveTo(d.p,dest);
  else if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)place(d.p,e.clientX,e.clientY)
 }
 window.addEventListener('pointermove',onMove);window.addEventListener('pointerup',endDrag);window.addEventListener('pointercancel',endDrag);
+const boardTouches=new Map();let pinch=null,multiTouch=false;
+function pinchPoints(){const [a,b]=[...boardTouches.values()],r=board.getBoundingClientRect();return {x:(a.x+b.x)/2-r.left,y:(a.y+b.y)/2-r.top,d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))}}
+function startPinch(){const q=pinchPoints();pinch={d:q.d,scale,worldX:(q.x-ox)/scale,worldY:(q.y-oy)/scale};multiTouch=true}
+function movePinch(){if(!pinch||boardTouches.size<2)return;const q=pinchPoints(),next=Math.max(baseScale*.65,Math.min(baseScale*8,pinch.scale*q.d/pinch.d));scale=next;ox=q.x-pinch.worldX*next;oy=q.y-pinch.worldY*next;zoomLabel();draw()}
+function endTouch(e){
+ if(e.pointerType!=='touch'||!boardTouches.has(e.pointerId))return false;
+ boardTouches.delete(e.pointerId);if(!multiTouch)return false;
+ if(boardTouches.size>=2)startPinch();else pinch=null;
+ if(!boardTouches.size)multiTouch=false;return true
+}
 board.addEventListener('pointerdown',e=>{
  if(!pieces.length||e.button!==0||drag||building||loading)return;
+ if(e.pointerType==='touch'){
+  boardTouches.set(e.pointerId,{x:e.clientX,y:e.clientY});board.setPointerCapture(e.pointerId);
+  if(boardTouches.size>=2){if(pan?.g){pan.g.dx=pan.dx;pan.g.dy=pan.dy}pan=null;groupCache=null;trayButtons.forEach(b=>b.classList.remove('drop'));startPinch();draw();return}
+  if(multiTouch)return
+ }
  const hit=hitPiece(toBoard(e.clientX,e.clientY)),g=hit?.group;
  pan={id:e.pointerId,x:e.clientX,y:e.clientY,ox,oy,moved:false,hit,g,dx:g?.dx,dy:g?.dy,pending:selected!==null&&!pieces[selected]?.group?selected:null};
  board.setPointerCapture(e.pointerId)
 });
 board.addEventListener('pointermove',e=>{
+ if(e.pointerType==='touch'&&boardTouches.has(e.pointerId)){boardTouches.set(e.pointerId,{x:e.clientX,y:e.clientY});if(multiTouch){movePinch();return}}
  if(!pan||pan.id!==e.pointerId)return;
  if(Math.hypot(e.clientX-pan.x,e.clientY-pan.y)>5&&!pan.moved){pan.moved=true;if(pan.g){removeGroup(pan.g);looseGroups.push(pan.g);selected=pan.hit.id;syncSelection()}}
  if(!pan.moved)return;
@@ -330,6 +448,7 @@ board.addEventListener('pointermove',e=>{
  else{ox=pan.ox+e.clientX-pan.x;oy=pan.oy+e.clientY-pan.y}draw()
 });
 board.addEventListener('pointerup',e=>{
+ if(endTouch(e))return;
  if(!pan||pan.id!==e.pointerId)return;const d=pan;pan=null;trayButtons.forEach(b=>b.classList.remove('drop'));
  if(d.moved&&d.g){const dest=targetTab(e.clientX,e.clientY),r=board.getBoundingClientRect();
    if(dest!==null){moveTo(d.hit,dest);return}
@@ -338,16 +457,16 @@ board.addEventListener('pointerup',e=>{
  }else if(!d.moved&&d.pending!==null){place(pieces[d.pending],e.clientX,e.clientY)}
  else if(!d.moved&&d.hit){selected=d.hit.id;syncSelection();message('Groupe sélectionné : déplacez-le ou rangez-le.')}
 });
-board.addEventListener('pointercancel',()=>{if(pan?.g){pan.g.dx=pan.dx;pan.g.dy=pan.dy}pan=null;trayButtons.forEach(b=>b.classList.remove('drop'));draw()});
+board.addEventListener('pointercancel',e=>{if(endTouch(e))return;if(pan?.g){pan.g.dx=pan.dx;pan.g.dy=pan.dy}pan=null;trayButtons.forEach(b=>b.classList.remove('drop'));draw()});
 board.addEventListener('wheel',e=>{if(!pieces.length)return;e.preventDefault();const b=board.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.0015),e.clientX-b.left,e.clientY-b.top)},{passive:false});
 strip.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();strip.scrollLeft+=e.deltaY}},{passive:false});
 $('prev').onclick=()=>strip.scrollBy({left:-strip.clientWidth*.8,behavior:'smooth'});$('next').onclick=()=>strip.scrollBy({left:strip.clientWidth*.8,behavior:'smooth'});
 $('fit').onclick=fit;$('minus').onclick=()=>zoom(1/1.25);$('plus').onclick=()=>zoom(1.25);
-$('edges').onclick=()=>{edgeOnly=!edgeOnly;selected=null;$('edges').classList.toggle('active',edgeOnly);$('edges').setAttribute('aria-pressed',edgeOnly);renderTray(true);scheduleSave()};
+$('edges').onclick=()=>{edgeOnly=!edgeOnly;selected=null;$('edges').classList.toggle('active',edgeOnly);$('edges').setAttribute('aria-pressed',edgeOnly);syncQuickEdges();renderTray(true);scheduleSave()};
 $('grid').onclick=()=>{grid=!grid;$('grid').classList.toggle('active',grid);$('grid').setAttribute('aria-pressed',grid);draw();scheduleSave()};
-$('move').onclick=()=>moveTo(pieces[selected],Number($('target').value));
-$('show').onclick=()=>$('modal').showModal();$('close').onclick=()=>$('modal').close();$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').close()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){selected=null;syncSelection()}});
+$('move').onclick=()=>{moveTo(pieces[selected],Number($('target').value));closeMobileMenu()};
+$('show').onclick=()=>{closeMobileMenu();$('modal').showModal()};$('close').onclick=()=>$('modal').close();$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMobileMenu();selected=null;syncSelection()}});
 function update(){if(building)return;const total=pieces.length,placed=pieces.filter(p=>p.placed).length;if(total&&placed===total&&!done){elapsed+=Date.now()-startTime;done=true;if(rewardRun){openRewardDialog();claimReward()}}
  $('stats').textContent=placed+' / '+total+' pièces';$('progress').value=total?placed/total*100:0;const sec=Math.floor((elapsed+(total&&!done?Date.now()-startTime:0))/1000);$('time').textContent=[Math.floor(sec/60),sec%60].map(x=>String(x).padStart(2,'0')).join(':');if(rewardRun?.status==='wait'&&$('rewardDialog').open)updateRewardUI()}
 setInterval(update,1000);
@@ -422,7 +541,7 @@ async function loadGallery(force=false){
  }catch(err){$('galleryStatus').textContent='Impossible de lire le dossier GitHub. Vérifiez que le dépôt est public et utilisez Actualiser. Vous pouvez toujours importer une image personnelle.'}
 }
 let galleryLoading=false;
-async function openGallery(){if(!playerId||galleryLoading||loading)return;$('galleryCount').value=$('count').value;updateGalleryReward();$('gallerySearch').value='';$('gallery').showModal();galleryLoading=true;try{await loadGallery()}finally{galleryLoading=false}}
+async function openGallery(){if(!playerId||galleryLoading||loading)return;closeMobileMenu();$('galleryCount').value=$('count').value;updateGalleryReward();$('gallerySearch').value='';$('gallery').showModal();galleryLoading=true;try{await loadGallery()}finally{galleryLoading=false}}
 $('openGallery').onclick=openGallery;$('emptyGallery').onclick=openGallery;$('galleryClose').onclick=()=>$('gallery').close();$('galleryRefresh').onclick=async()=>{if(galleryLoading||loading)return;galleryLoading=true;$('galleryRefresh').disabled=true;try{await loadGallery(true)}finally{galleryLoading=false;$('galleryRefresh').disabled=false}};$('gallerySearch').oninput=renderGallery;
 $('restart').onclick=async()=>{if(img&&mayReplacePuzzle()){loading=true;try{await createPieces()}finally{loading=false}}};
 const dbPromise=new Promise((resolve,reject)=>{try{const r=indexedDB.open('BOTMAtelierPuzzle',1);r.onupgradeneeded=()=>r.result.createObjectStore('games');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)}catch(e){reject(e)}});dbPromise.catch(()=>{$('save').textContent='Sauvegarde indisponible'});
@@ -438,7 +557,13 @@ async function save(){
 }
 async function restore(){const account=playerId;try{const db=await dbPromise;if(!account||account!==playerId)return;const [s,storedImage]=await new Promise((resolve,reject)=>{const tx=db.transaction('games'),store=tx.objectStore('games'),r=store.get('player:'+account),im=store.get('image:'+account);tx.oncomplete=()=>resolve([r.result,im.result]);tx.onerror=()=>reject(tx.error)});if(s&&!pieces.length&&!loading&&allowed.includes(s.count)){const savedImage=s.imageData||storedImage;if(!savedImage)throw Error('Image de sauvegarde absente');const im=await decode(savedImage);if(account===playerId&&!pieces.length&&!loading){img=im;imageData=savedImage;sourceName=s.sourceName||'Puzzle sauvegardé';sourceKind=s.sourceKind||'private';$('sourceName').textContent=sourceName;await createPieces(s);saveImageDirty=!!s.imageData;message('Votre puzzle sauvegardé a été restauré.','good')}}}catch(e){$('save').textContent='Sauvegarde indisponible'}finally{ready=!!playerId;if(ready&&pieces.length)scheduleSave()}}
 setInterval(()=>{if(!done)save()},10000);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
-new ResizeObserver(()=>{if(size()&&pieces.length&&!building)fit();queueTray()}).observe($('stage'));window.addEventListener('resize',()=>{track.style.width=(trayIds.length*slotSize()+8)+'px';queueTray()});size();renderTray();
+new ResizeObserver(()=>{
+ const oldW=boardCssW,oldH=boardCssH,oldBase=baseScale,oldScale=scale,worldX=(oldW/2-ox)/oldScale,worldY=(oldH/2-oy)/oldScale;
+ if(size()&&pieces.length&&!building){
+  const wasFit=Math.abs(oldScale/oldBase-1)<.01&&Math.abs(worldX-W/2)<2&&Math.abs(worldY-H/2)<2;
+  if(!oldW||!oldH||wasFit)fit();else{baseScale=fittedScale(board.clientWidth,board.clientHeight);scale=Math.max(baseScale*.65,Math.min(baseScale*8,oldScale/oldBase*baseScale));ox=board.clientWidth/2-worldX*scale;oy=board.clientHeight/2-worldY*scale;zoomLabel();draw()}
+ }queueTray()
+}).observe($('stage'));window.addEventListener('resize',()=>{track.style.width=(trayIds.length*slotSize()+8)+'px';queueTray()});size();renderTray();
 async function connectBOTM(){
  try{
   const {BOTM,supabase}=await import('./app.js');const session=await BOTM.requireAuth();if(!session){$('authMessage').textContent='Connectez-vous à BOTM pour jouer.';return}
