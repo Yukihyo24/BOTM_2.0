@@ -117,7 +117,7 @@ header.topbar{flex:none;min-height:54px;padding:6px 12px;gap:8px;flex-wrap:nowra
   <aside id="sideMenu" aria-label="Commandes du puzzle">
     <div class="side-heading"><strong>Atelier Puzzle</strong><button id="menuClose" aria-label="Fermer le menu" type="button">✕</button></div>
     <div id="sourceName"></div>
-    <div class="side-section"><div class="controls"><button id="openGallery" class="primary" disabled>Galerie BOTM</button><label class="file">Importer une image privée<input id="file" type="file" accept="image/*" hidden disabled></label><select id="count" aria-label="Nombre de pièces"><option value="20">20 pièces</option><option value="50">50 pièces</option><option value="100">100 pièces</option><option value="200">200 pièces</option><option value="300">300 pièces</option><option value="400">400 pièces</option></select><button id="restart" class="primary" disabled>Nouveau puzzle</button></div></div>
+    <div class="side-section"><div class="controls"><button id="openGallery" class="primary" disabled>Galerie BOTM</button><label class="file">Importer une image privée<input id="file" type="file" accept="image/*" hidden disabled></label><select id="count" aria-label="Nombre de pièces"><option value="20">20 pièces</option><option value="50">50 pièces</option><option value="100">100 pièces</option><option value="200">200 pièces</option></select><button id="restart" class="primary" disabled>Nouveau puzzle</button></div></div>
     <div class="side-section"><h3>Affichage</h3><button id="show" disabled>Image originale</button><button id="grid" aria-pressed="false" disabled>Grille</button></div>
     <div class="side-section"><h3>Rangement</h3><div class="sort"><button id="edges" aria-pressed="false" disabled>Bordures uniquement</button><select id="target" aria-label="Destination de rangement" disabled><option value="0">Vers : barre principale</option><option value="1">Vers : plateau 1</option><option value="2">Vers : plateau 2</option><option value="3">Vers : plateau 3</option><option value="4">Vers : plateau 4</option></select><button id="move" disabled>Ranger</button></div></div>
     <div class="side-section"><h3>Récompense</h3><button id="rewardButton" class="reward-button" title="Récompenses de la partie">💠 300 points</button><span id="save">Non démarré</span></div>
@@ -135,22 +135,22 @@ header.topbar{flex:none;min-height:54px;padding:6px 12px;gap:8px;flex-wrap:nowra
 <dialog id="modal"><div class="modalhead"><strong>Image originale</strong><button id="close">Fermer ✕</button></div><img id="original" alt="Image originale du puzzle"></dialog>
 
 <dialog id="gallery"><div class="modalhead"><h2>Galerie BOTM</h2><div><button id="galleryRefresh">Actualiser</button> <button id="galleryClose">Fermer ✕</button></div></div>
-<div class="gallery-toolbar"><input id="gallerySearch" type="search" placeholder="Rechercher une image…" aria-label="Rechercher une image"><label>Difficulté <select id="galleryCount" aria-label="Nombre de pièces de la galerie"><option value="20">20</option><option value="50">50</option><option value="100">100</option><option value="200">200</option><option value="300">300</option><option value="400">400</option></select></label></div>
+<div class="gallery-toolbar"><input id="gallerySearch" type="search" placeholder="Rechercher une image…" aria-label="Rechercher une image"><label>Difficulté <select id="galleryCount" aria-label="Nombre de pièces de la galerie"><option value="20">20</option><option value="50">50</option><option value="100">100</option><option value="200">200</option></select></label></div>
 <div id="galleryReward"></div><div id="galleryStatus" role="status" aria-live="polite"></div><div class="gallery-grid" id="galleryGrid"></div></dialog>
 <dialog id="rewardDialog"><div class="modalhead"><strong>Récompenses BOTM</strong><button id="rewardClose">Fermer ✕</button></div><h2 id="rewardTitle">Récompense du puzzle</h2><p id="rewardDifficulty"></p><div id="rewardAmounts"></div><p id="rewardResult" role="status" aria-live="polite"></p><div class="reward-actions"><button id="rewardRetry" class="primary" hidden>Réessayer</button></div></dialog>
 <div id="authGate"><div><h2 id="authMessage">Connexion à BOTM…</h2><p><a href="./index.html">Retour à l’accueil</a></p></div></div>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),board=$('board'),ctx=board.getContext('2d'),strip=$('strip'),ghost=$('ghost'),gc=ghost.getContext('2d');
-const allowed=[20,50,100,200,300,400], restoreAllowed=[20,50,100,200,300,400,500,800,1000], tabNames=['Pièces','Plateau 1','Plateau 2','Plateau 3','Plateau 4'];
+const allowed=[20,50,100,200], restoreAllowed=[20,50,100,200,300,400,500,800,1000], tabNames=['Pièces','Plateau 1','Plateau 2','Plateau 3','Plateau 4'];
 // Sur GitHub Pages, le propriétaire et le dépôt sont détectés automatiquement.
  // Si BOTM utilise un domaine personnalisé, renseigner ici : "proprietaire/BOTM_2.0".
  const GITHUB_REPOSITORY = "";
  const GITHUB_BRANCH = ""; // facultatif, branche par défaut si vide
  const GALLERY_FOLDER = "assets/puzzle";
- const REWARDS={20:{points:300,boosters:0,miracle_draws:0},50:{points:400,boosters:0,miracle_draws:0},100:{points:500,boosters:0,miracle_draws:0},200:{points:500,boosters:0,miracle_draws:1},300:{points:1000,boosters:1,miracle_draws:0},400:{points:1000,boosters:1,miracle_draws:1}};
+ const REWARDS={20:{points:300,boosters:0,miracle_draws:0},50:{points:500,boosters:0,miracle_draws:0},100:{points:1000,boosters:0,miracle_draws:1},200:{points:1000,boosters:1,miracle_draws:0}};
  // Ancien barème uniquement pour les sauvegardes déjà démarrées.
- const LEGACY_REWARDS={100:{points:300,boosters:0,miracle_draws:0},200:{points:400,boosters:0,miracle_draws:0},400:{points:500,boosters:0,miracle_draws:0},500:{points:500,boosters:0,miracle_draws:1},800:{points:1000,boosters:1,miracle_draws:0},1000:{points:1000,boosters:1,miracle_draws:1}};
+ const LEGACY_REWARDS={300:{points:1000,boosters:1,miracle_draws:0},400:{points:1000,boosters:1,miracle_draws:1},500:{points:500,boosters:0,miracle_draws:1},800:{points:1000,boosters:1,miracle_draws:0},1000:{points:1000,boosters:1,miracle_draws:1}};
  let rewardRun=null,rewardClient=null,rewardStartQueue=Promise.resolve(),rewardTimer=0,oldCompleted=false,legacyNoReward=false;
  let galleryWarning="";
  const lockedCanvas=document.createElement('canvas'),lockedCtx=lockedCanvas.getContext('2d');
@@ -182,7 +182,7 @@ function updateRewardUI(){
  const r=rewardRun,amount=r?.awarded||r?.offer||REWARDS[rewardDifficulty()]||LEGACY_REWARDS[rewardDifficulty()],button=$('rewardButton'),dialog=$('rewardDialog'),preview=rewardText(amount);
  let short='💠 '+preview,status='Terminez le puzzle pour recevoir cette récompense.',kind='',retry=false;
  if(oldCompleted){short='Partie antérieure';status='Ce puzzle était déjà terminé avant la mise à jour des récompenses.'}
- else if(legacyNoReward||r?.status==='legacy_disabled'){short='Ancienne difficulté';status='Cette ancienne partie n’avait pas de session de récompense enregistrée. Vous pouvez la terminer sans gain ou lancer un nouveau puzzle de 20 à 400 pièces.';kind='warn'}
+ else if(legacyNoReward||r?.status==='legacy_disabled'){short='Ancienne difficulté';status='Cette ancienne partie n’avait pas de session de récompense enregistrée. Vous pouvez la terminer sans gain ou lancer un nouveau puzzle de 20 à 200 pièces.';kind='warn'}
  else if(r?.status==='claimed'){short='✓ Récompense reçue';status='Les gains ont été crédités sur votre compte BOTM.';kind='ok'}
  else if(r?.status==='canceled'){short='Partie abandonnée';status='Cette partie a été remplacée par une nouvelle partie, éventuellement sur un autre appareil. Aucun gain supplémentaire.';kind='warn'}
  else if(r?.claimPending){short='Récompense en cours…';status='Vérification et attribution par BOTM…'}
@@ -309,7 +309,7 @@ async function createPieces(saved){
  // Restore independent movable clusters as well as validated pieces.
  for(const item of saved?.looseGroups||[]){const ids=item.ids.filter(id=>pieces[id]&&!pieces[id].placed&&!pieces[id].group);if(!ids.length||!Number.isFinite(item.dx)||!Number.isFinite(item.dy))continue;const g={ids,dx:item.dx,dy:item.dy};looseGroups.push(g);for(const id of ids)pieces[id].group=g}
  order=saved?.order||shuffle(pieces.map(p=>p.id));selected=null;activeTray=saved?.activeTray||0;edgeOnly=!!saved?.edgeOnly;grid=!!saved?.grid;elapsed=saved?.elapsed||0;startTime=Date.now();done=pieces.every(p=>p.placed);
- $('empty').hidden=true;$('original').src=imageData;$('count').value=allowed.includes(n)?n:400;
+ $('empty').hidden=true;$('original').src=imageData;$('count').value=allowed.includes(n)?n:200;
  for(const id of ['restart','show','grid','minus','fit','plus','edges'])$(id).disabled=false;
  $('grid').classList.toggle('active',grid);$('grid').setAttribute('aria-pressed',grid);$('edges').classList.toggle('active',edgeOnly);$('edges').setAttribute('aria-pressed',edgeOnly);syncQuickEdges();closeMobileMenu();
  resetLockedLayer();building=false;document.body.classList.remove('building');size();fit();renderTray(true);initializeRewards(saved);update();message(done?'Puzzle terminé !':'Posez et assemblez librement les pièces. Elles s’aimantent à leurs voisines ou à leur emplacement final.');scheduleSave()
