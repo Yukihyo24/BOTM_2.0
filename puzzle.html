@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BOTM — Atelier Puzzle</title>
+<style>
+:root{color-scheme:dark;--bg:#101b17;--panel:#192920;--line:#394e40;--muted:#acbfb2;--accent:#72dba2;--text:#eff6f0}
+*{box-sizing:border-box}body{margin:0;height:100dvh;min-height:460px;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--text);font:14px/1.35 system-ui,-apple-system,sans-serif}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 20px;background:#15231b;border-bottom:1px solid var(--line)}
+.brand{font-size:21px;font-weight:750;letter-spacing:-.7px;white-space:nowrap;margin-right:8px}.brand span{color:var(--accent)}
+.controls,.tools,.stats,.tabs,.sort{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+button,select,.file{font:inherit;color:var(--text);background:#293642;border:1px solid #40505e;border-radius:7px;padding:8px 11px;cursor:pointer;white-space:nowrap}button:hover,.file:hover,select:hover{background:#374856}button:disabled,select:disabled{opacity:.42;cursor:default}button.active{background:#244a45;border-color:#69d5bd;color:#a6f6dd}button:focus-visible,select:focus-visible,.file:focus-within{outline:2px solid var(--accent)}
+.primary{background:#67d3b9;color:#122e28;border-color:#67d3b9;font-weight:700}.primary:hover{background:#8ee8d2}.primary:disabled{background:#47625d}
+.stats{margin-left:auto;gap:13px;font-variant-numeric:tabular-nums}.progress{min-width:105px}progress{width:105px;height:7px;display:block;margin-top:3px;accent-color:var(--accent)}#save{font-size:11px;color:var(--muted)}
+main{flex:1;min-height:0;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#293b32,#14221b 82%);}
+#board{width:100%;height:100%;display:block;touch-action:none;cursor:grab}#board:active{cursor:grabbing}#board.placing{cursor:crosshair}
+.empty{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;color:var(--muted)}.empty h2{color:#e8f0f3;font-weight:600;margin:0 0 5px}.empty[hidden]{display:none}
+.status{position:absolute;left:14px;bottom:12px;max-width:calc(100% - 28px);padding:7px 11px;border-radius:6px;background:#14202be8;color:#c5d2df;pointer-events:none;font-size:12px} .status.good{background:#225645;color:#c9ffe5}.status.bad{background:#673a35;color:#ffe0db}
+footer{flex:none;padding:10px 16px 12px;border-top:1px solid #465563;background:#192920;box-shadow:0 -8px 24px #0003}
+.traytop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}.tabs button{padding:7px 10px}.tabs button.drop{outline:2px dashed var(--accent)}.count{font-size:11px;color:var(--muted);margin-left:4px}.sort{font-size:12px;color:var(--muted)}
+.stripwrap{display:flex;align-items:stretch;gap:6px}.nav{font-size:25px;padding:0 10px}.strip{display:flex;gap:6px;height:142px;overflow-x:auto;overflow-y:hidden;flex:1;min-width:0;align-items:center;padding:3px 4px 9px;scrollbar-color:#65808c #101b24;scrollbar-width:auto}
+.tile{flex:0 0 114px;width:114px;height:114px;display:grid;place-items:center;border:1px solid #415261;border-radius:7px;background:#17232e;cursor:grab;padding:3px;touch-action:pan-x}.tile:hover{background:#2c3b49}.tile.selected{outline:2px solid var(--accent);outline-offset:-2px;background:#25433f}.tile canvas{width:100%;height:100%;object-fit:contain;pointer-events:none}.noPieces{color:#a8b7c8;margin:auto}
+#ghost{position:fixed;pointer-events:none;z-index:10;display:none;filter:drop-shadow(0 5px 5px #0009)}
+dialog{background:#151f29;color:var(--text);border:1px solid #52616f;border-radius:12px;padding:14px;width:min(94vw,1250px);max-width:94vw;max-height:94vh}dialog::backdrop{background:#000b}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}#original{display:block;width:100%;max-height:80vh;object-fit:contain}
+@media(max-width:800px){header{padding:8px;gap:7px}.brand{font-size:17px}.stats{margin-left:0}button,select,.file{padding:6px 8px;font-size:12px}footer{padding:7px}.strip{height:115px}.tile{width:88px;height:88px;flex-basis:88px}.status{font-size:11px}.nav{padding:0 5px}.traytop{gap:4px}}
+
+.home-link{display:flex;align-items:center;color:var(--text);text-decoration:none;font-weight:700;gap:7px;white-space:nowrap}.home-link img{width:29px;height:29px;object-fit:contain}
+#authGate{position:fixed;inset:0;z-index:20;background:#101b17;display:grid;place-items:center;padding:20px;text-align:center}#authGate[hidden]{display:none}#authGate a{color:var(--accent)}
+#gallery{width:min(920px,94vw);padding:20px}#gallery h2{margin:0;font-size:21px}.gallery-toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:8px 0 16px;flex-wrap:wrap}
+.gallery-toolbar input{background:#17251c;border:1px solid #53675b;border-radius:8px;padding:10px;color:var(--text);flex:1;min-width:100px;font:inherit}.gallery-toolbar label{display:flex;align-items:center;gap:6px;color:var(--muted)}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;max-height:58vh;overflow-y:auto;padding:2px}.gallery-card{display:flex;flex-direction:column;align-items:stretch;white-space:normal;text-align:left;padding:0;overflow:hidden;background:#1a2b21;border:1px solid #3c5446;border-radius:10px}.gallery-card:hover{border-color:var(--accent)}.gallery-card img{width:100%;height:145px;object-fit:cover;background:#17251c}.gallery-card span{padding:10px;font-weight:650}.gallery-card small{padding:0 10px 10px;color:var(--muted)}.gallery-card:disabled{opacity:.5}.gallery-card[hidden]{display:none}#galleryStatus{color:var(--muted);font-size:13px;margin:6px 0 12px}.source-note{font-size:11px;color:var(--muted)}#sourceName{color:var(--accent);font-weight:600;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty-actions{display:flex;justify-content:center;gap:10px;margin-top:18px;pointer-events:auto}.empty-actions button{white-space:normal}.empty-actions .file{white-space:normal}
+</style>
+</head>
+<body>
+<header>
+<a class="home-link" href="./index.html" title="Retour à l’accueil BOTM"><img src="./assets/botm-logo-mark.png" alt=""> BOTM</a><div class="brand">Atelier <span>Puzzle</span></div>
+<div class="controls"><button id="openGallery" class="primary" disabled>Galerie BOTM</button><label class="file">Importer une image privée<input id="file" type="file" accept="image/*" hidden disabled></label><select id="count" aria-label="Nombre de pièces"><option value="100">100 pièces</option><option value="200">200 pièces</option><option value="400">400 pièces</option><option value="500">500 pièces</option><option value="800">800 pièces</option><option value="1000">1 000 pièces</option></select><button id="restart" class="primary" disabled>Nouveau puzzle</button></div>
+<div class="tools"><button id="show" disabled>Image originale</button><button id="grid" aria-pressed="false" disabled>Grille</button><button id="minus" title="Dézoomer" disabled>−</button><button id="fit" title="Ajuster à l'écran" disabled>100 %</button><button id="plus" title="Zoomer" disabled>+</button></div>
+<div class="stats"><div class="progress"><span id="stats">0 / 0</span><progress id="progress" max="100" value="0"></progress></div><span id="time">00:00</span><span id="sourceName"></span><span id="save">Non démarré</span></div>
+</header>
+<main id="stage"><canvas id="board" aria-label="Plateau de puzzle"></canvas><div class="empty" id="empty"><h2>Choisissez une image pour jouer</h2><div>Choisissez une illustration de la galerie ou une image de votre appareil.</div><div class="empty-actions"><button id="emptyGallery" class="primary" disabled>Choisir une image BOTM</button><button id="emptyImport" disabled>Importer une image personnelle</button></div><p class="source-note">Les images personnelles restent dans votre navigateur.</p></div><div class="status" id="status">Glissez les pièces sur le plateau. Les pièces proches du bon emplacement ou de leurs voisines s’aimantent.</div></main>
+<footer><div class="traytop"><div class="tabs" id="tabs"></div><div class="sort"><button id="edges" aria-pressed="false" disabled>Bordures uniquement</button><select id="target" aria-label="Destination de rangement" disabled><option value="0">Vers : barre principale</option><option value="1">Vers : plateau 1</option><option value="2">Vers : plateau 2</option><option value="3">Vers : plateau 3</option><option value="4">Vers : plateau 4</option></select><button id="move" disabled>Ranger</button></div></div>
+<div class="stripwrap"><button class="nav" id="prev" title="Défiler à gauche">‹</button><div class="strip" id="strip"><span class="noPieces">Les pièces apparaîtront ici.</span></div><button class="nav" id="next" title="Défiler à droite">›</button></div></footer>
+<canvas id="ghost"></canvas>
+<dialog id="modal"><div class="modalhead"><strong>Image originale</strong><button id="close">Fermer ✕</button></div><img id="original" alt="Image originale du puzzle"></dialog>
+
+<dialog id="gallery"><div class="modalhead"><h2>Galerie BOTM</h2><button id="galleryClose">Fermer ✕</button></div>
+<div class="gallery-toolbar"><input id="gallerySearch" type="search" placeholder="Rechercher une image…" aria-label="Rechercher une image"><label>Difficulté <select id="galleryCount" aria-label="Nombre de pièces de la galerie"><option value="100">100</option><option value="200">200</option><option value="400">400</option><option value="500">500</option><option value="800">800</option><option value="1000">1 000</option></select></label></div>
+<div id="galleryStatus" role="status" aria-live="polite"></div><div class="gallery-grid" id="galleryGrid"></div></dialog>
+<div id="authGate"><div><h2 id="authMessage">Connexion à BOTM…</h2><p><a href="./index.html">Retour à l’accueil</a></p></div></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),board=$('board'),ctx=board.getContext('2d'),strip=$('strip'),ghost=$('ghost'),gc=ghost.getContext('2d');
+const allowed=[100,200,400,500,800,1000], tabNames=['Pièces','Plateau 1','Plateau 2','Plateau 3','Plateau 4'];
+let img=null,imageData='',pieces=[],looseGroups=[],order=[],cols=0,rows=0,W=0,H=0,w=0,h=0,hor=[],ver=[],selected=null,activeTray=0,edgeOnly=false,grid=false,scale=1,baseScale=1,ox=0,oy=0,elapsed=0,startTime=0,done=false,drag=null,pan=null,saveTimer,flash=null,flashTimer,ready=false,loading=false,playerId=null,sourceName="",sourceKind="",galleryEntries=[];
+const trayButtons=tabNames.map((name,i)=>{const b=document.createElement('button');b.dataset.tray=i;b.addEventListener('click',()=>{activeTray=i;selected=null;renderTray(true);scheduleSave()});$('tabs').appendChild(b);return b});
+function message(text,kind=''){const e=$('status');e.textContent=text;e.className='status '+kind}
+function edge(path,x,y,dx,dy,s){
+  if(!s){path.lineTo(x+dx,y+dy);return}
+  // Symmetric curve: reverse traversal produces exactly the same common edge.
+  const length=Math.hypot(dx,dy),depth=Math.min(w,h)*.18;
+  const X=(t,d=0)=>x+dx*t-dy/length*s*depth*d,Y=(t,d=0)=>y+dy*t+dx/length*s*depth*d;
+  path.lineTo(X(.40),Y(.40));
+  path.bezierCurveTo(X(.44),Y(.44),X(.40,.27),Y(.40,.27),X(.36,.48),Y(.36,.48));
+  path.bezierCurveTo(X(.30,1),Y(.30,1),X(.43,1.3),Y(.43,1.3),X(.50,1.3),Y(.50,1.3));
+  path.bezierCurveTo(X(.57,1.3),Y(.57,1.3),X(.70,1),Y(.70,1),X(.64,.48),Y(.64,.48));
+  path.bezierCurveTo(X(.60,.27),Y(.60,.27),X(.56),Y(.56),X(.60),Y(.60));
+  path.lineTo(X(1),Y(1))
+}
+function dimensions(n,aspect){let best=Infinity,result;for(let i=1;i<=n;i++)if(n%i===0){const r=n/i,score=Math.abs(Math.log(aspect*r/i));if(score<best){best=score;result=[i,r]}}return result}
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function createPieces(saved){
+ const n=saved?.count||Number($('count').value);[cols,rows]=saved?[saved.cols,saved.rows]:dimensions(n,img.width/img.height);
+ // Keep original aspect ratio. Choose exact factor pair with the most square cells.
+ const ratio=img.width/img.height;W=Math.min(2200,2200*ratio);H=W/ratio;w=W/cols;h=H/rows;
+ hor=saved?.hor||Array.from({length:rows-1},()=>Array.from({length:cols},()=>Math.random()<.5?-1:1));
+ ver=saved?.ver||Array.from({length:rows},()=>Array.from({length:cols-1},()=>Math.random()<.5?-1:1));
+ pieces=[];looseGroups=[];const pad=Math.ceil(Math.min(w,h)*.26+3);
+ for(let r=0;r<rows;r++)for(let j=0;j<cols;j++){
+  const id=r*cols+j,x=j*w,y=r*h,path=new Path2D(),b=document.createElement('canvas');
+  b.width=Math.ceil(w+pad*2);b.height=Math.ceil(h+pad*2);
+  path.moveTo(pad,pad);
+  edge(path,pad,pad,w,0,r?-hor[r-1][j]:0);
+  edge(path,pad+w,pad,0,h,j<cols-1?ver[r][j]:0);
+  edge(path,pad+w,pad+h,-w,0,r<rows-1?hor[r][j]:0);
+  edge(path,pad,pad+h,0,-h,j?-ver[r][j-1]:0);path.closePath();
+  const a=b.getContext('2d');a.save();a.clip(path);a.drawImage(img,pad-x,pad-y,W,H);a.restore();
+  a.strokeStyle='rgba(16,25,32,.65)';a.lineWidth=Math.max(.6,Math.min(w,h)*.012);a.stroke(path);
+  pieces.push({id,r,j,x,y,pad,bitmap:b,path,edge:r===0||j===0||r===rows-1||j===cols-1,placed:!!saved?.states[id]?.placed,tray:saved?.states[id]?.tray||0,group:null})
+ }
+
+ // Restore independent movable clusters as well as validated pieces.
+ for(const item of saved?.looseGroups||[]){const ids=item.ids.filter(id=>pieces[id]&&!pieces[id].placed&&!pieces[id].group);if(!ids.length||!Number.isFinite(item.dx)||!Number.isFinite(item.dy))continue;const g={ids,dx:item.dx,dy:item.dy};looseGroups.push(g);for(const id of ids)pieces[id].group=g}
+ order=saved?.order||shuffle(pieces.map(p=>p.id));selected=null;activeTray=saved?.activeTray||0;edgeOnly=!!saved?.edgeOnly;grid=!!saved?.grid;elapsed=saved?.elapsed||0;startTime=Date.now();done=pieces.every(p=>p.placed);
+ $('empty').hidden=true;$('original').src=imageData;$('count').value=n;
+ for(const id of ['restart','show','grid','minus','fit','plus','edges'])$(id).disabled=false;
+ $('grid').classList.toggle('active',grid);$('grid').setAttribute('aria-pressed',grid);$('edges').classList.toggle('active',edgeOnly);$('edges').setAttribute('aria-pressed',edgeOnly);
+ fit();renderTray(true);update();message(done?'Puzzle terminé !':'Posez et assemblez librement les pièces. Elles s’aimantent à leurs voisines ou à leur emplacement final.');scheduleSave()
+}
+function visible(p){return !p.placed&&!p.group&&p.tray===activeTray&&(!edgeOnly||p.edge)}
+function syncSelection(){for(const b of strip.querySelectorAll('.tile')){let on=Number(b.dataset.id)===selected;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',on)}$('target').disabled=selected===null;$('move').disabled=selected===null;board.classList.toggle('placing',selected!==null&&!pieces[selected]?.group)}
+function refreshTabs(){trayButtons.forEach((b,i)=>{const n=pieces.filter(p=>!p.placed&&!p.group&&p.tray===i).length;b.textContent=tabNames[i]+' · '+n;b.classList.toggle('active',i===activeTray);b.setAttribute('aria-pressed',i===activeTray)})}
+function removeTile(p){strip.querySelector('[data-id="'+p.id+'"]')?.remove();if(!strip.querySelector('.tile')&&!strip.querySelector('.noPieces')){let empty=document.createElement('span');empty.className='noPieces';empty.textContent='Aucune pièce dans cette vue.';strip.append(empty)}refreshTabs();syncSelection()}
+function renderTray(reset=false){
+ const old=strip.scrollLeft;strip.replaceChildren();let visibleCount=0;
+ for(const id of order){const p=pieces[id];if(!visible(p))continue;visibleCount++;
+ const button=document.createElement('button');button.className='tile';button.dataset.id=id;button.setAttribute('aria-label','Sélectionner la pièce '+(id+1));button.setAttribute('aria-pressed',false);
+ const thumb=document.createElement('canvas');thumb.width=thumb.height=160;const tc=thumb.getContext('2d'),b=p.bitmap,ratio=Math.min(148/b.width,148/b.height);tc.drawImage(b,(160-b.width*ratio)/2,(160-b.height*ratio)/2,b.width*ratio,b.height*ratio);button.append(thumb);
+ button.addEventListener('pointerdown',e=>beginDrag(e,p));button.addEventListener('click',e=>{if(e.detail===0){selected=p.id;syncSelection()}});strip.append(button)}
+ if(!visibleCount){let empty=document.createElement('span');empty.className='noPieces';empty.textContent=pieces.length?'Aucune pièce dans cette vue.':'Les pièces apparaîtront ici.';strip.append(empty)}
+ refreshTabs();
+ strip.scrollLeft=reset?0:old;syncSelection()
+}
+function size(){const dpr=Math.min(devicePixelRatio||1,2);board.width=Math.round(board.clientWidth*dpr);board.height=Math.round(board.clientHeight*dpr);draw()}
+function fit(){if(!pieces.length)return;const cw=board.clientWidth,ch=board.clientHeight;baseScale=Math.min((cw-44)/W,(ch-40)/H);scale=Math.max(.001,baseScale);ox=(cw-W*scale)/2;oy=(ch-H*scale)/2;draw();zoomLabel()}
+function zoomLabel(){$('fit').textContent=Math.round(scale/baseScale*100)+' %'}
+function zoom(f,cx=board.clientWidth/2,cy=board.clientHeight/2){if(!pieces.length)return;let next=Math.max(baseScale*.65,Math.min(baseScale*8,scale*f));ox=cx-(cx-ox)*next/scale;oy=cy-(cy-oy)*next/scale;scale=next;zoomLabel();draw()}
+function draw(){
+ const dpr=board.width/Math.max(1,board.clientWidth);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,board.clientWidth,board.clientHeight);if(!pieces.length)return;
+ ctx.translate(ox,oy);ctx.scale(scale,scale);
+ ctx.fillStyle='#414f5d';ctx.fillRect(0,0,W,H);ctx.strokeStyle='#b8c5cd';ctx.lineWidth=2/scale;ctx.strokeRect(0,0,W,H);
+ if(grid){ctx.strokeStyle='#a1b4c04a';ctx.lineWidth=.8/scale;ctx.beginPath();for(let j=1;j<cols;j++){ctx.moveTo(j*w,0);ctx.lineTo(j*w,H)}for(let r=1;r<rows;r++){ctx.moveTo(0,r*h);ctx.lineTo(W,r*h)}ctx.stroke()}
+ for(const p of pieces)if(p.placed)ctx.drawImage(p.bitmap,p.x-p.pad,p.y-p.pad);
+ if(done){ctx.drawImage(img,0,0,W,H)}
+ for(const g of looseGroups)for(const id of g.ids){const p=pieces[id];ctx.drawImage(p.bitmap,p.x+g.dx-p.pad,p.y+g.dy-p.pad)}
+
+ if(flash&&!done){for(const id of flash.ids){const p=pieces[id];if(!p.placed&&!p.group)continue;ctx.save();ctx.translate(p.x+(p.group?.dx||0)-p.pad,p.y+(p.group?.dy||0)-p.pad);ctx.strokeStyle='#8effc7';ctx.lineWidth=3/scale;ctx.stroke(p.path);ctx.restore()}}
+}
+function beginDrag(e,p){if(e.button!==0||loading)return;selected=p.id;syncSelection();drag={p,id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};if(e.pointerType==='mouse')e.preventDefault()}
+function ghostAt(p,x,y){const b=p.bitmap,sw=b.width*scale,sh=b.height*scale;let dpr=Math.min(devicePixelRatio||1,2);ghost.width=Math.max(1,Math.ceil(sw*dpr));ghost.height=Math.max(1,Math.ceil(sh*dpr));gc.drawImage(b,0,0,ghost.width,ghost.height);ghost.style.width=sw+'px';ghost.style.height=sh+'px';ghost.style.left=(x-(p.pad+w/2)*scale)+'px';ghost.style.top=(y-(p.pad+h/2)*scale)+'px';ghost.style.display='block'}
+function targetTab(x,y){const el=document.elementFromPoint(x,y)?.closest('[data-tray]');return el?Number(el.dataset.tray):null}
+function onMove(e){if(!drag||drag.id!==e.pointerId)return;if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>5)drag.moved=true;if(!drag.moved)return;ghostAt(drag.p,e.clientX,e.clientY);const dest=targetTab(e.clientX,e.clientY);trayButtons.forEach((b,i)=>b.classList.toggle('drop',dest===i))}
+function toBoard(x,y){const b=board.getBoundingClientRect();return {x:(x-b.left-ox)/scale,y:(y-b.top-oy)/scale}}
+function near(dx,dy,tolerance=.36){return Math.abs(dx)<=w*tolerance&&Math.abs(dy)<=h*tolerance}
+function neighbors(id){const p=pieces[id],a=[];if(p.j>0)a.push(id-1);if(p.j<cols-1)a.push(id+1);if(p.r>0)a.push(id-cols);if(p.r<rows-1)a.push(id+cols);return a}
+function removeGroup(g){const i=looseGroups.indexOf(g);if(i>=0)looseGroups.splice(i,1)}
+function glow(ids){flash={ids:[...ids]};clearTimeout(flashTimer);flashTimer=setTimeout(()=>{flash=null;draw()},700)}
+function lockGroup(g){
+ const ids=[...g.ids];removeGroup(g);
+ for(const id of ids){const p=pieces[id];p.group=null;p.placed=true}
+ selected=null;update();syncSelection();glow(ids);
+ message(done?'Bravo ! Puzzle terminé.':ids.length===1?'✓ Pièce aimantée au bon endroit et verrouillée.':'✓ '+ids.length+' pièces aimantées au bon endroit et verrouillées.','good')
+}
+function snapGroup(g){
+ // An entire connected cluster shares the same translation from its solved position.
+ if(near(g.dx,g.dy)){lockGroup(g);return}
+ let joined=false;
+ for(;;){
+   let best=null,dist=Infinity;
+   for(const id of g.ids)for(const nid of neighbors(id)){
+     const other=pieces[nid].group;
+     if(!other||other===g||!near(g.dx-other.dx,g.dy-other.dy,.28))continue;
+     const d=Math.hypot((g.dx-other.dx)/w,(g.dy-other.dy)/h);
+     if(d<dist){dist=d;best=other}
+   }
+   if(!best)break;
+   // Join the moved group to the stationary group, maintaining exact adjacency.
+   g.dx=best.dx;g.dy=best.dy;
+   for(const id of best.ids){pieces[id].group=g;g.ids.push(id)}
+   removeGroup(best);joined=true;
+   if(near(g.dx,g.dy)){lockGroup(g);return}
+ }
+ if(joined){glow(g.ids);message('✓ '+g.ids.length+' pièces assemblées ! Le groupe reste déplaçable.','good')}
+ else message('Pièce ou groupe posé librement. Vous pouvez le déplacer à nouveau.')
+}
+function place(p,x,y){if(!p||p.placed)return;const a=toBoard(x,y);
+ let g=p.group;
+ if(!g){g={ids:[p.id],dx:0,dy:0};p.group=g;looseGroups.push(g);removeTile(p)}
+ g.dx=a.x-(p.x+w/2);g.dy=a.y-(p.y+h/2);selected=p.id;
+ snapGroup(g);syncSelection();draw();scheduleSave()
+}
+function moveTo(p,tab){if(!p||p.placed)return;const ids=p.group?[...p.group.ids]:[p.id];if(p.group)removeGroup(p.group);
+ for(const id of ids){pieces[id].group=null;pieces[id].tray=tab}
+ selected=null;renderTray();draw();message(ids.length===1?'Pièce rangée dans '+tabNames[tab]+'.':ids.length+' pièces rangées séparément dans '+tabNames[tab]+'.','good');scheduleSave()
+}
+function hitPiece(a){
+ for(let i=looseGroups.length-1;i>=0;i--){const g=looseGroups[i];for(let j=g.ids.length-1;j>=0;j--){const p=pieces[g.ids[j]],x=a.x-p.x-g.dx+p.pad,y=a.y-p.y-g.dy+p.pad;
+ if(x>=0&&y>=0&&x<p.bitmap.width&&y<p.bitmap.height&&p.bitmap.getContext('2d').isPointInPath(p.path,x,y))return p}}
+ return null
+}
+function endDrag(e){if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;ghost.style.display='none';trayButtons.forEach(b=>b.classList.remove('drop'));if(!d.moved){message('Pièce sélectionnée. Cliquez où vous voulez la poser sur le plateau.');return}
+ if(e.type==='pointercancel')return;
+ const dest=targetTab(e.clientX,e.clientY),r=board.getBoundingClientRect();
+ if(dest!==null)moveTo(d.p,dest);
+ else if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)place(d.p,e.clientX,e.clientY)
+}
+window.addEventListener('pointermove',onMove);window.addEventListener('pointerup',endDrag);window.addEventListener('pointercancel',endDrag);
+board.addEventListener('pointerdown',e=>{
+ if(!pieces.length||e.button!==0||drag)return;
+ const hit=hitPiece(toBoard(e.clientX,e.clientY)),g=hit?.group;
+ pan={id:e.pointerId,x:e.clientX,y:e.clientY,ox,oy,moved:false,hit,g,dx:g?.dx,dy:g?.dy,pending:selected!==null&&!pieces[selected]?.group?selected:null};
+ board.setPointerCapture(e.pointerId)
+});
+board.addEventListener('pointermove',e=>{
+ if(!pan||pan.id!==e.pointerId)return;
+ if(Math.hypot(e.clientX-pan.x,e.clientY-pan.y)>5&&!pan.moved){pan.moved=true;if(pan.g){removeGroup(pan.g);looseGroups.push(pan.g);selected=pan.hit.id;syncSelection()}}
+ if(!pan.moved)return;
+ if(pan.g){pan.g.dx=pan.dx+(e.clientX-pan.x)/scale;pan.g.dy=pan.dy+(e.clientY-pan.y)/scale;const dest=targetTab(e.clientX,e.clientY);trayButtons.forEach((b,i)=>b.classList.toggle('drop',dest===i))}
+ else{ox=pan.ox+e.clientX-pan.x;oy=pan.oy+e.clientY-pan.y}draw()
+});
+board.addEventListener('pointerup',e=>{
+ if(!pan||pan.id!==e.pointerId)return;const d=pan;pan=null;trayButtons.forEach(b=>b.classList.remove('drop'));
+ if(d.moved&&d.g){const dest=targetTab(e.clientX,e.clientY),r=board.getBoundingClientRect();
+   if(dest!==null){moveTo(d.hit,dest);return}
+   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){d.g.dx=d.dx;d.g.dy=d.dy;draw();return}
+   snapGroup(d.g);syncSelection();draw();scheduleSave()
+ }else if(!d.moved&&d.pending!==null){place(pieces[d.pending],e.clientX,e.clientY)}
+ else if(!d.moved&&d.hit){selected=d.hit.id;syncSelection();message('Groupe sélectionné : déplacez-le ou rangez-le.')}
+});
+board.addEventListener('pointercancel',()=>{if(pan?.g){pan.g.dx=pan.dx;pan.g.dy=pan.dy}pan=null;trayButtons.forEach(b=>b.classList.remove('drop'));draw()});
+board.addEventListener('wheel',e=>{if(!pieces.length)return;e.preventDefault();const b=board.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.0015),e.clientX-b.left,e.clientY-b.top)},{passive:false});
+strip.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();strip.scrollLeft+=e.deltaY}},{passive:false});
+$('prev').onclick=()=>strip.scrollBy({left:-strip.clientWidth*.8,behavior:'smooth'});$('next').onclick=()=>strip.scrollBy({left:strip.clientWidth*.8,behavior:'smooth'});
+$('fit').onclick=fit;$('minus').onclick=()=>zoom(1/1.25);$('plus').onclick=()=>zoom(1.25);
+$('edges').onclick=()=>{edgeOnly=!edgeOnly;selected=null;$('edges').classList.toggle('active',edgeOnly);$('edges').setAttribute('aria-pressed',edgeOnly);renderTray(true);scheduleSave()};
+$('grid').onclick=()=>{grid=!grid;$('grid').classList.toggle('active',grid);$('grid').setAttribute('aria-pressed',grid);draw();scheduleSave()};
+$('move').onclick=()=>moveTo(pieces[selected],Number($('target').value));
+$('show').onclick=()=>$('modal').showModal();$('close').onclick=()=>$('modal').close();$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){selected=null;syncSelection()}});
+function update(){const total=pieces.length,placed=pieces.filter(p=>p.placed).length;if(total&&placed===total&&!done){elapsed+=Date.now()-startTime;done=true}
+ $('stats').textContent=placed+' / '+total+' pièces';$('progress').value=total?placed/total*100:0;const sec=Math.floor((elapsed+(total&&!done?Date.now()-startTime:0))/1000);$('time').textContent=[Math.floor(sec/60),sec%60].map(x=>String(x).padStart(2,'0')).join(':')}
+setInterval(update,1000);
+function decode(src){return new Promise((resolve,reject)=>{let im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(new Error('Image illisible'));im.src=src})}
+function normalizeImage(im){let b=document.createElement('canvas'),ratio=Math.min(1,2400/Math.max(im.width,im.height));b.width=Math.max(1,Math.round(im.width*ratio));b.height=Math.max(1,Math.round(im.height*ratio));b.getContext('2d').drawImage(im,0,0,b.width,b.height);return b.toDataURL('image/png')}
+async function startFromImage(im,name,kind,n){
+ const data=normalizeImage(im),normalized=await decode(data);img=normalized;imageData=data;sourceName=name;sourceKind=kind;$('sourceName').textContent=name;$('count').value=n;createPieces()
+}
+function canReplace(){return playerId&&!loading&&(!pieces.length||confirm('Remplacer le puzzle en cours sur cet appareil ?'))}
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!canReplace())return;loading=true;try{const url=URL.createObjectURL(f);try{const im=await decode(url);await startFromImage(im,f.name,'private',Number($('count').value))}finally{URL.revokeObjectURL(url)}}catch(err){message('Impossible de lire cette image. Essayez un fichier JPG ou PNG.','bad')}finally{loading=false}};
+$('emptyImport').onclick=()=>$('file').click();
+function galleryUrl(path){
+ if(typeof path!=='string')return null;
+ const root=new URL('./',location.href),u=new URL(path,root);
+ // Only repository images, no external sources and no paths outside BOTM.
+ if(u.origin!==root.origin||!u.pathname.startsWith(root.pathname)||!(/\.(png|jpe?g|webp|gif|avif)$/i.test(u.pathname)))return null;return u.href
+}
+function renderGallery(){
+ const q=$('gallerySearch').value.trim().toLocaleLowerCase('fr');let found=0;
+ for(const entry of galleryEntries){const show=entry.title.toLocaleLowerCase('fr').includes(q)||entry.category.toLocaleLowerCase('fr').includes(q);entry.button.hidden=!show;if(show)found++}
+ $('galleryStatus').textContent=galleryEntries.length?(found?found+' image'+(found>1?'s':'')+' disponible'+(found>1?'s':''):'Aucun résultat.'):'Aucune image configurée pour le moment. Vous pouvez importer une image personnelle.'
+}
+async function loadGallery(){
+ $('galleryGrid').replaceChildren();galleryEntries=[];$('galleryStatus').textContent='Chargement de la galerie…';
+ try{
+  const response=await fetch('./assets/puzzle/catalogue.json',{cache:'no-cache'});if(!response.ok)throw Error('Catalogue introuvable');const entries=await response.json();if(!Array.isArray(entries))throw Error('Catalogue invalide');
+  for(const entry of entries){if(!entry||typeof entry.title!=='string')continue;let url;try{url=galleryUrl(entry.src)}catch(_){continue}if(!url)continue;
+   const title=entry.title,category=typeof entry.category==='string'?entry.category:'Illustration',button=document.createElement('button'),thumbnail=document.createElement('img'),label=document.createElement('span'),sub=document.createElement('small');
+   button.className='gallery-card';thumbnail.alt=title;thumbnail.loading='lazy';thumbnail.src=url;thumbnail.onerror=()=>{thumbnail.alt='Image indisponible';button.disabled=true;sub.textContent='Fichier introuvable'};
+   label.textContent=title;sub.textContent=category;button.append(thumbnail,label,sub);button.onclick=async()=>{if(!canReplace())return;loading=true;button.disabled=true;$('galleryStatus').textContent='Préparation du puzzle…';
+    try{const im=await decode(url);await startFromImage(im,title,'gallery',Number($('galleryCount').value));$('gallery').close()}catch(err){$('galleryStatus').textContent='Impossible de charger cette illustration.'}finally{loading=false;button.disabled=false}};
+   $('galleryGrid').append(button);galleryEntries.push({title,category,button})
+  }
+  renderGallery()
+ }catch(err){$('galleryStatus').textContent='Galerie indisponible. Vous pouvez toujours importer une image personnelle.'}
+}
+let galleryLoading=false;
+async function openGallery(){if(!playerId||galleryLoading||loading)return;$('galleryCount').value=$('count').value;$('gallerySearch').value='';$('gallery').showModal();galleryLoading=true;try{await loadGallery()}finally{galleryLoading=false}}
+$('openGallery').onclick=openGallery;$('emptyGallery').onclick=openGallery;$('galleryClose').onclick=()=>$('gallery').close();$('gallerySearch').oninput=renderGallery;
+$('restart').onclick=()=>{if(img&&!loading&&confirm('Créer une nouvelle découpe et remplacer la partie en cours ?'))createPieces()};
+const dbPromise=new Promise((resolve,reject)=>{try{const r=indexedDB.open('BOTMAtelierPuzzle',1);r.onupgradeneeded=()=>r.result.createObjectStore('games');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)}catch(e){reject(e)}});dbPromise.catch(()=>{$('save').textContent='Sauvegarde indisponible'});
+function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(save,100)}
+async function save(){if(!ready||!playerId||!pieces.length||!imageData)return;const account=playerId,state={sourceName,sourceKind,imageData,count:pieces.length,cols,rows,hor,ver,order,states:pieces.map(p=>({placed:p.placed,tray:p.tray})),looseGroups:looseGroups.map(g=>({ids:g.ids,dx:g.dx,dy:g.dy})),activeTray,edgeOnly,grid,elapsed:elapsed+(done?0:Date.now()-startTime)};try{const db=await dbPromise;if(account!==playerId)return;const tx=db.transaction('games','readwrite');tx.objectStore('games').put(state,'player:'+account);tx.oncomplete=()=>{$('save').textContent='✓ Sauvegardé'};tx.onerror=()=>{$('save').textContent='Échec de sauvegarde'}}catch(e){$('save').textContent='Sauvegarde indisponible'}}
+async function restore(){const account=playerId;try{const db=await dbPromise;if(!account||account!==playerId)return;const s=await new Promise((resolve,reject)=>{const r=db.transaction('games').objectStore('games').get('player:'+account);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});if(s&&!pieces.length&&!loading&&allowed.includes(s.count)){const im=await decode(s.imageData);if(account===playerId&&!pieces.length&&!loading){img=im;imageData=s.imageData;sourceName=s.sourceName||'Puzzle sauvegardé';sourceKind=s.sourceKind||'private';$('sourceName').textContent=sourceName;createPieces(s);message('Votre puzzle sauvegardé a été restauré.','good')}}}catch(e){$('save').textContent='Sauvegarde indisponible'}finally{ready=!!playerId;if(ready&&pieces.length)scheduleSave()}}
+setInterval(()=>{if(!done)save()},10000);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+new ResizeObserver(()=>{size();if(pieces.length)fit()}).observe($('stage'));size();renderTray();
+async function connectBOTM(){
+ try{
+  const {BOTM,supabase}=await import('./app.js');const session=await BOTM.requireAuth();if(!session){$('authMessage').textContent='Connectez-vous à BOTM pour jouer.';return}
+  let user=session.user;if(!user?.id){const result=await supabase.auth.getUser();user=result.data?.user}
+  if(!user?.id)throw Error('Compte introuvable');playerId=user.id;
+  // Never reuse another account's local save if the session changes.
+  supabase.auth.onAuthStateChange((_event,next)=>{if(!next||next.user?.id!==playerId){playerId=null;ready=false;location.href='./index.html'}});
+  await restore();if(!playerId)return;$('authGate').hidden=true;for(const id of ['file','openGallery','emptyGallery','emptyImport'])$(id).disabled=false;
+ }catch(err){$('authMessage').textContent='Connexion BOTM indisponible. Retournez à l’accueil pour vous reconnecter.';console.error(err)}
+}
+connectBOTM();
+</script></body></html>
