@@ -18,11 +18,11 @@ main{flex:1;min-height:0;position:relative;overflow:hidden;background:radial-gra
 .status{position:absolute;left:14px;bottom:12px;max-width:calc(100% - 28px);padding:7px 11px;border-radius:6px;background:#0a102ae8;color:#d9def5;pointer-events:none;font-size:12px} .status.good{background:#225645;color:#c9ffe5}.status.bad{background:#673a35;color:#ffe0db}
 footer{flex:none;padding:10px 16px 12px;border-top:1px solid #47336c;background:#080d22;box-shadow:0 -8px 24px #0003}
 .traytop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}.tabs button{padding:7px 10px}.tabs button.drop{outline:2px dashed var(--accent)}.count{font-size:11px;color:var(--muted);margin-left:4px}.sort{font-size:12px;color:var(--muted)}
-.stripwrap{display:flex;align-items:stretch;gap:6px}.nav{font-size:25px;padding:0 10px}.strip{display:flex;gap:6px;height:142px;overflow-x:auto;overflow-y:hidden;flex:1;min-width:0;align-items:center;padding:3px 4px 9px;scrollbar-color:#7657ff #090e25;scrollbar-width:auto}
-.tile{flex:0 0 114px;width:114px;height:114px;display:grid;place-items:center;border:1px solid #3c345d;border-radius:7px;background:#0d1536;cursor:grab;padding:3px;touch-action:pan-x}.tile:hover{background:#221d49}.tile.selected{outline:2px solid var(--accent);outline-offset:-2px;background:#34215f}.tile canvas{width:100%;height:100%;object-fit:contain;pointer-events:none}.noPieces{color:#9ea8c7;margin:auto}
+.stripwrap{display:flex;align-items:stretch;gap:6px}.nav{font-size:25px;padding:0 10px}.strip{position:relative;display:block;height:142px;overflow-x:auto;overflow-y:hidden;flex:1;min-width:0;padding:0;scrollbar-color:#7657ff #090e25;scrollbar-width:auto}
+.tile{position:absolute;top:3px;width:114px;height:114px;display:grid;place-items:center;border:1px solid #3c345d;border-radius:7px;background:#0d1536;cursor:grab;padding:3px;touch-action:pan-x}.tile:hover{background:#221d49}.tile.selected{outline:2px solid var(--accent);outline-offset:-2px;background:#34215f}.tile canvas{width:100%;height:100%;object-fit:contain;pointer-events:none}.noPieces{color:#9ea8c7;position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}.tray-track{position:relative;height:100%;min-width:100%}
 #ghost{position:fixed;pointer-events:none;z-index:10;display:none;filter:drop-shadow(0 5px 5px #0009)}
 dialog{background:#0a102a;color:var(--text);border:1px solid #62428e;border-radius:12px;padding:14px;width:min(94vw,1250px);max-width:94vw;max-height:94vh}dialog::backdrop{background:#000b}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}#original{display:block;width:100%;max-height:80vh;object-fit:contain}
-@media(max-width:800px){header{padding:8px;gap:7px}.brand{font-size:17px}.stats{margin-left:0}button,select,.file{padding:6px 8px;font-size:12px}footer{padding:7px}.strip{height:115px}.tile{width:88px;height:88px;flex-basis:88px}.status{font-size:11px}.nav{padding:0 5px}.traytop{gap:4px}}
+@media(max-width:800px){header{padding:8px;gap:7px}.brand{font-size:17px}.stats{margin-left:0}button,select,.file{padding:6px 8px;font-size:12px}footer{padding:7px}.strip{height:115px}.tile{width:88px;height:88px}.status{font-size:11px}.nav{padding:0 5px}.traytop{gap:4px}}
 
 .home-link{display:flex;align-items:center;color:var(--text);text-decoration:none;font-weight:700;gap:7px;white-space:nowrap}.home-link img{width:29px;height:29px;object-fit:contain}
 #authGate{position:fixed;inset:0;z-index:20;background:#050817;display:grid;place-items:center;padding:20px;text-align:center}#authGate[hidden]{display:none}#authGate a{color:var(--accent)}
@@ -30,6 +30,9 @@ dialog{background:#0a102a;color:var(--text);border:1px solid #62428e;border-radi
 .gallery-toolbar input{background:#0b112e;border:1px solid #4c3879;border-radius:8px;padding:10px;color:var(--text);flex:1;min-width:100px;font:inherit}.gallery-toolbar label{display:flex;align-items:center;gap:6px;color:var(--muted)}
 .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;max-height:58vh;overflow-y:auto;padding:2px}.gallery-card{display:flex;flex-direction:column;align-items:stretch;white-space:normal;text-align:left;padding:0;overflow:hidden;background:#101638;border:1px solid #49366e;border-radius:10px}.gallery-card:hover{border-color:var(--accent)}.gallery-card img{width:100%;height:145px;object-fit:cover;background:#0b112e}.gallery-card span{padding:10px;font-weight:650}.gallery-card small{padding:0 10px 10px;color:var(--muted)}.gallery-card:disabled{opacity:.5}.gallery-card[hidden]{display:none}#galleryStatus{color:var(--muted);font-size:13px;margin:6px 0 12px}.source-note{font-size:11px;color:var(--muted)}#sourceName{color:var(--accent);font-weight:600;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .empty-actions{display:flex;justify-content:center;gap:10px;margin-top:18px;pointer-events:auto}.empty-actions button{white-space:normal}.empty-actions .file{white-space:normal}
+.building header,.building footer{pointer-events:none;opacity:.65}.building #board{cursor:wait}#ghost{will-change:transform}
+.reward-button{border-color:#7650e8;color:#e3d6ff;background:#241848;font-size:12px;max-width:100%;white-space:normal}.reward-button.claimed{border-color:#378b62;background:#183c2d;color:#b5ffce}
+#rewardDialog{width:min(420px,94vw);text-align:center;padding:22px}#rewardDialog h2{margin:8px 0 4px;color:#c7a6ff}#rewardDialog p{color:var(--muted);margin:8px 0 12px}#rewardAmounts{font-size:18px;font-weight:700;color:#f7f8ff;background:#181239;border:1px solid #5b408c;padding:15px 10px;border-radius:12px;margin:12px 0;white-space:pre-line}#rewardResult{min-height:40px}#rewardResult.ok{color:#b5ffce}#rewardResult.warn{color:#ffdc91}#rewardResult.bad{color:#ff9eae}.reward-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}#galleryReward{color:#c7a6ff;font-size:12px}
 </style>
 </head>
 <body>
@@ -37,7 +40,7 @@ dialog{background:#0a102a;color:var(--text);border:1px solid #62428e;border-radi
 <a class="home-link" href="./index.html" title="Retour à l’accueil BOTM"><img src="./assets/botm-logo-mark.png" alt=""> BOTM</a><div class="brand">Atelier <span>Puzzle</span></div>
 <div class="controls"><button id="openGallery" class="primary" disabled>Galerie BOTM</button><label class="file">Importer une image privée<input id="file" type="file" accept="image/*" hidden disabled></label><select id="count" aria-label="Nombre de pièces"><option value="100">100 pièces</option><option value="200">200 pièces</option><option value="400">400 pièces</option><option value="500">500 pièces</option><option value="800">800 pièces</option><option value="1000">1 000 pièces</option></select><button id="restart" class="primary" disabled>Nouveau puzzle</button></div>
 <div class="tools"><button id="show" disabled>Image originale</button><button id="grid" aria-pressed="false" disabled>Grille</button><button id="minus" title="Dézoomer" disabled>−</button><button id="fit" title="Ajuster à l'écran" disabled>100 %</button><button id="plus" title="Zoomer" disabled>+</button></div>
-<div class="stats"><div class="progress"><span id="stats">0 / 0</span><progress id="progress" max="100" value="0"></progress></div><span id="time">00:00</span><span id="sourceName"></span><span id="save">Non démarré</span></div>
+<div class="stats"><div class="progress"><span id="stats">0 / 0</span><progress id="progress" max="100" value="0"></progress></div><span id="time">00:00</span><span id="sourceName"></span><span id="save">Non démarré</span><button id="rewardButton" class="reward-button" title="Récompenses de la partie">💠 300 points</button></div>
 </header>
 <main id="stage"><canvas id="board" aria-label="Plateau de puzzle"></canvas><div class="empty" id="empty"><h2>Choisissez une image pour jouer</h2><div>Choisissez une illustration de la galerie ou une image de votre appareil.</div><div class="empty-actions"><button id="emptyGallery" class="primary" disabled>Choisir une image BOTM</button><button id="emptyImport" disabled>Importer une image personnelle</button></div><p class="source-note">Les images personnelles restent dans votre navigateur.</p></div><div class="status" id="status">Glissez les pièces sur le plateau. Les pièces proches du bon emplacement ou de leurs voisines s’aimantent.</div></main>
 <footer><div class="traytop"><div class="tabs" id="tabs"></div><div class="sort"><button id="edges" aria-pressed="false" disabled>Bordures uniquement</button><select id="target" aria-label="Destination de rangement" disabled><option value="0">Vers : barre principale</option><option value="1">Vers : plateau 1</option><option value="2">Vers : plateau 2</option><option value="3">Vers : plateau 3</option><option value="4">Vers : plateau 4</option></select><button id="move" disabled>Ranger</button></div></div>
@@ -47,7 +50,8 @@ dialog{background:#0a102a;color:var(--text);border:1px solid #62428e;border-radi
 
 <dialog id="gallery"><div class="modalhead"><h2>Galerie BOTM</h2><div><button id="galleryRefresh">Actualiser</button> <button id="galleryClose">Fermer ✕</button></div></div>
 <div class="gallery-toolbar"><input id="gallerySearch" type="search" placeholder="Rechercher une image…" aria-label="Rechercher une image"><label>Difficulté <select id="galleryCount" aria-label="Nombre de pièces de la galerie"><option value="100">100</option><option value="200">200</option><option value="400">400</option><option value="500">500</option><option value="800">800</option><option value="1000">1 000</option></select></label></div>
-<div id="galleryStatus" role="status" aria-live="polite"></div><div class="gallery-grid" id="galleryGrid"></div></dialog>
+<div id="galleryReward"></div><div id="galleryStatus" role="status" aria-live="polite"></div><div class="gallery-grid" id="galleryGrid"></div></dialog>
+<dialog id="rewardDialog"><div class="modalhead"><strong>Récompenses BOTM</strong><button id="rewardClose">Fermer ✕</button></div><h2 id="rewardTitle">Récompense du puzzle</h2><p id="rewardDifficulty"></p><div id="rewardAmounts"></div><p id="rewardResult" role="status" aria-live="polite"></p><div class="reward-actions"><button id="rewardRetry" class="primary" hidden>Réessayer</button></div></dialog>
 <div id="authGate"><div><h2 id="authMessage">Connexion à BOTM…</h2><p><a href="./index.html">Retour à l’accueil</a></p></div></div>
 <script>
 'use strict';
@@ -58,10 +62,103 @@ const allowed=[100,200,400,500,800,1000], tabNames=['Pièces','Plateau 1','Plate
  const GITHUB_REPOSITORY = "";
  const GITHUB_BRANCH = ""; // facultatif, branche par défaut si vide
  const GALLERY_FOLDER = "assets/puzzle";
+ const REWARDS={100:{points:300,boosters:0,miracle_draws:0},200:{points:400,boosters:0,miracle_draws:0},400:{points:500,boosters:0,miracle_draws:0},500:{points:500,boosters:0,miracle_draws:1},800:{points:1000,boosters:1,miracle_draws:0},1000:{points:1000,boosters:1,miracle_draws:1}};
+ let rewardRun=null,rewardClient=null,rewardStartQueue=Promise.resolve(),rewardTimer=0,oldCompleted=false;
  let galleryWarning="";
- let img=null,imageData='',pieces=[],looseGroups=[],order=[],cols=0,rows=0,W=0,H=0,w=0,h=0,hor=[],ver=[],selected=null,activeTray=0,edgeOnly=false,grid=false,scale=1,baseScale=1,ox=0,oy=0,elapsed=0,startTime=0,done=false,drag=null,pan=null,saveTimer,flash=null,flashTimer,ready=false,loading=false,playerId=null,sourceName="",sourceKind="",galleryEntries=[];
+ const lockedCanvas=document.createElement('canvas'),lockedCtx=lockedCanvas.getContext('2d');
+const track=document.createElement('div');track.className='tray-track';
+let trayIds=[],trayNodes=new Map(),trayRAF=0,paintRAF=0,ghostRAF=0,ghostKey='',ghostPending=null,groupCache=null,saveImageDirty=true,gameRevision=0,saveInProgress=false,saveAgain=false,building=false,boardCssW=0,boardCssH=0;
+let img=null,imageData='',pieces=[],looseGroups=[],order=[],cols=0,rows=0,W=0,H=0,w=0,h=0,hor=[],ver=[],selected=null,activeTray=0,edgeOnly=false,grid=false,scale=1,baseScale=1,ox=0,oy=0,elapsed=0,startTime=0,done=false,drag=null,pan=null,saveTimer,flash=null,flashTimer,ready=false,loading=false,playerId=null,sourceName="",sourceKind="",galleryEntries=[];
 const trayButtons=tabNames.map((name,i)=>{const b=document.createElement('button');b.dataset.tray=i;b.addEventListener('click',()=>{activeTray=i;selected=null;renderTray(true);scheduleSave()});$('tabs').appendChild(b);return b});
 function message(text,kind=''){const e=$('status');e.textContent=text;e.className='status '+kind}
+function rewardText(r,sep=' + '){if(!r)return '';const a=[Number(r.points||0).toLocaleString('fr-FR')+' points'];if(r.boosters)a.push(r.boosters+' booster'+(r.boosters>1?'s':''));if(r.miracle_draws)a.push(r.miracle_draws+' pioche'+(r.miracle_draws>1?'s':'')+' miracle'+(r.miracle_draws>1?'s':''));return a.join(sep)}
+function rewardDifficulty(){return pieces.length||Number($('count').value)}
+function updateGalleryReward(){$('galleryReward').textContent='Récompense à la fin : '+rewardText(REWARDS[Number($('galleryCount').value)])}
+function updateRewardUI(){
+ const r=rewardRun,amount=r?.awarded||REWARDS[rewardDifficulty()],button=$('rewardButton'),dialog=$('rewardDialog'),preview=rewardText(amount);
+ let short='💠 '+preview,status='Terminez le puzzle pour recevoir cette récompense.',kind='',retry=false;
+ if(oldCompleted){short='Partie antérieure';status='Ce puzzle était déjà terminé avant la mise à jour des récompenses.'}
+ else if(r?.status==='claimed'){short='✓ Récompense reçue';status='Les gains ont été crédités sur votre compte BOTM.';kind='ok'}
+ else if(r?.status==='canceled'){short='Partie abandonnée';status='Cette partie a été remplacée par une nouvelle partie, éventuellement sur un autre appareil. Aucun gain supplémentaire.';kind='warn'}
+ else if(r?.claimPending){short='Récompense en cours…';status='Vérification et attribution par BOTM…'}
+ else if(r?.status==='wait'){const seconds=Math.max(0,Math.ceil((r.retryAt-Date.now())/1000));short='⏳ Récompense en attente';status='Puzzle terminé ! Attribution automatique dans environ '+seconds+' s (délai minimal serveur).';kind='warn';retry=seconds===0}
+ else if(r?.status==='error'){short='⚠ Récompense à vérifier';status=done?'Puzzle terminé. La récompense n’a pas encore été confirmée. Réessayez lorsque la connexion est disponible.':'Enregistrement BOTM momentanément indisponible. Vous pouvez continuer à jouer et réessayer.';kind='bad';retry=true}
+ else if(done&&r){short='Récompense à récupérer';status='Puzzle terminé ! Récupération du gain en cours…';retry=true}
+ if(button.textContent!==short)button.textContent=short;button.classList.toggle('claimed',r?.status==='claimed');
+ if(dialog.open){
+ $('rewardTitle').textContent=r?.status==='claimed'?'Bravo ! Récompense reçue':done?'Puzzle terminé !':'Récompense du puzzle';
+ $('rewardDifficulty').textContent=rewardDifficulty().toLocaleString('fr-FR')+' pièces';
+ $('rewardAmounts').textContent=rewardText(amount,'\n');
+ $('rewardResult').textContent=status;$('rewardResult').className=kind;
+ $('rewardRetry').hidden=!retry;$('rewardRetry').disabled=!!r?.claimPending
+ }
+}
+function openRewardDialog(){if(!$('rewardDialog').open)$('rewardDialog').showModal();updateRewardUI()}
+$('rewardButton').onclick=openRewardDialog;$('rewardClose').onclick=()=>$('rewardDialog').close();
+$('rewardRetry').onclick=()=>{if(!rewardRun)return;if(done)claimReward();else ensureRewardStart(rewardRun)};
+$('count').addEventListener('change',updateRewardUI);$('galleryCount').addEventListener('change',updateGalleryReward);
+function rewardUUID(){if(crypto.randomUUID)return crypto.randomUUID();const bytes=crypto.getRandomValues(new Uint8Array(16));bytes[6]=(bytes[6]&15)|64;bytes[8]=(bytes[8]&63)|128;const h=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20)}
+function snapshotReward(){if(!rewardRun)return null;return {id:rewardRun.id,count:rewardRun.count,status:rewardRun.status,awarded:rewardRun.awarded||null}}
+function isCurrentReward(run){return !!playerId&&rewardRun===run&&run.account===playerId&&run.revision===gameRevision}
+function acceptReward(run,data){
+ run.status='claimed';run.awarded={points:Number(data.points),boosters:Number(data.boosters),miracle_draws:Number(data.miracle_draws)};
+ if(isCurrentReward(run)){clearTimeout(rewardTimer);updateRewardUI();message('🏆 Récompense BOTM créditée : '+rewardText(run.awarded),'good');scheduleSave()}
+}
+function initializeRewards(saved){
+ clearTimeout(rewardTimer);rewardRun=null;oldCompleted=!!saved&&done&&!saved.rewardRun;
+ const existing=saved?.rewardRun;
+ if(existing&&existing.count===pieces.length&&typeof existing.id==='string'&&/^[0-9a-f-]{36}$/i.test(existing.id)){
+   rewardRun={id:existing.id,count:pieces.length,account:playerId,revision:gameRevision,status:existing.status==='claimed'?'claimed':existing.status==='canceled'?'canceled':'new',awarded:existing.awarded||null}
+ }else if(!oldCompleted&&playerId){rewardRun={id:rewardUUID(),count:pieces.length,account:playerId,revision:gameRevision,status:'new',awarded:null}}
+ updateRewardUI();
+ if(rewardRun&&rewardClient){if(done&&rewardRun.status!=='claimed'&&rewardRun.status!=='canceled')claimReward();else if(!done)ensureRewardStart(rewardRun)}
+}
+async function ensureRewardStart(run){
+ if(!run||!rewardClient||!isCurrentReward(run))return false;
+ if(run.status==='active'||run.status==='wait')return true;
+ if(run.status==='claimed'||run.status==='canceled')return false;
+ if(run.startPromise)return run.startPromise;
+ run.startPromise=rewardStartQueue.then(async()=>{
+   if(!isCurrentReward(run))return false;
+   try{const {data,error}=await rewardClient.rpc('botm_puzzle_start',{p_run_id:run.id,p_piece_count:run.count});if(error)throw error;
+     if(!isCurrentReward(run))return false;
+     if(data?.status==='already_claimed'){acceptReward(run,data);return false}
+     if(data?.status==='canceled'){run.status='canceled';updateRewardUI();scheduleSave();return false}
+     if(data?.status!=='active')throw Error('Réponse BOTM invalide');
+     run.status='active';updateRewardUI();scheduleSave();return true
+   }catch(err){if(isCurrentReward(run)){run.status='error';updateRewardUI();scheduleSave();console.warn('Enregistrement puzzle BOTM:',err)}return false}
+ });
+ rewardStartQueue=run.startPromise.catch(()=>false);
+ try{return await run.startPromise}finally{run.startPromise=null}
+}
+async function claimReward(){
+ const run=rewardRun;if(!isCurrentReward(run||{})||!done||!rewardClient||run.claimPending||run.status==='claimed'||run.status==='canceled')return;
+ run.claimPending=true;updateRewardUI();
+ try{
+   if(!await ensureRewardStart(run)||!isCurrentReward(run))return;
+   const ids=pieces.filter(p=>p.placed).map(p=>p.id);if(ids.length!==run.count)throw Error('Puzzle incomplet');
+   const {data,error}=await rewardClient.rpc('botm_puzzle_claim',{p_run_id:run.id,p_placed_ids:ids});if(error)throw error;
+   if(!isCurrentReward(run))return;
+   if(data?.status==='claimed'||data?.status==='already_claimed'){acceptReward(run,data);return}
+   if(data?.status==='canceled'){run.status='canceled';return}
+   if(data?.status==='not_found'){run.status='error';return}
+   if(data?.status==='wait'){
+      run.status='wait';const delay=Math.max(1,Number(data.retry_after_seconds)||1);run.retryAt=Date.now()+delay*1000;
+      clearTimeout(rewardTimer);rewardTimer=setTimeout(()=>{if(isCurrentReward(run))claimReward()},delay*1000+150);return
+   }
+   throw Error('Réponse de récompense inattendue')
+ }catch(err){if(isCurrentReward(run)){run.status='error';console.warn('Récompense BOTM:',err)}}
+ finally{run.claimPending=false;if(isCurrentReward(run)){updateRewardUI();scheduleSave()}}
+}
+function mayReplacePuzzle(){
+ if(!playerId||loading||building)return false;
+ if(rewardRun?.claimPending){message('Attribution de la récompense en cours. Patientez un instant.');return false}
+ if(!pieces.length)return true;
+ if(done&&rewardRun&&!['claimed','canceled'].includes(rewardRun.status)){
+   return confirm('La récompense de ce puzzle n’est pas encore créditée. En commençant une nouvelle partie vous renoncez à cette récompense. Continuer ?')
+ }
+ return confirm('Remplacer le puzzle en cours sur cet appareil ?')
+}
 function edge(path,x,y,dx,dy,s){
   if(!s){path.lineTo(x+dx,y+dy);return}
   // Symmetric curve: reverse traversal produces exactly the same common edge.
@@ -76,13 +173,17 @@ function edge(path,x,y,dx,dy,s){
 }
 function dimensions(n,aspect){let best=Infinity,result;for(let i=1;i<=n;i++)if(n%i===0){const r=n/i,score=Math.abs(Math.log(aspect*r/i));if(score<best){best=score;result=[i,r]}}return result}
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function createPieces(saved){
+function yieldUI(){return new Promise(resolve=>setTimeout(resolve,0))}
+async function createPieces(saved){
+ if(building)return;building=true;document.body.classList.add('building');gameRevision++;saveImageDirty=true;clearTimeout(saveTimer);drag=null;pan=null;groupCache=null;ghost.style.display='none';flash=null;selected=null;trayNodes.clear();trayIds=[];track.replaceChildren();
+ try{message('Préparation du puzzle…');
  const n=saved?.count||Number($('count').value);[cols,rows]=saved?[saved.cols,saved.rows]:dimensions(n,img.width/img.height);
  // Keep original aspect ratio. Choose exact factor pair with the most square cells.
  const ratio=img.width/img.height;W=Math.min(2200,2200*ratio);H=W/ratio;w=W/cols;h=H/rows;
  hor=saved?.hor||Array.from({length:rows-1},()=>Array.from({length:cols},()=>Math.random()<.5?-1:1));
  ver=saved?.ver||Array.from({length:rows},()=>Array.from({length:cols-1},()=>Math.random()<.5?-1:1));
- pieces=[];looseGroups=[];const pad=Math.ceil(Math.min(w,h)*.26+3);
+ pieces=[];looseGroups=[];
+ let lastYield=performance.now();const pad=Math.ceil(Math.min(w,h)*.26+3);
  for(let r=0;r<rows;r++)for(let j=0;j<cols;j++){
   const id=r*cols+j,x=j*w,y=r*h,path=new Path2D(),b=document.createElement('canvas');
   b.width=Math.ceil(w+pad*2);b.height=Math.ceil(h+pad*2);
@@ -91,9 +192,13 @@ function createPieces(saved){
   edge(path,pad+w,pad,0,h,j<cols-1?ver[r][j]:0);
   edge(path,pad+w,pad+h,-w,0,r<rows-1?hor[r][j]:0);
   edge(path,pad,pad+h,0,-h,j?-ver[r][j-1]:0);path.closePath();
-  const a=b.getContext('2d');a.save();a.clip(path);a.drawImage(img,pad-x,pad-y,W,H);a.restore();
+  const a=b.getContext('2d');a.save();a.clip(path);
+  const sx=Math.max(0,x-pad),sy=Math.max(0,y-pad),ex=Math.min(W,x-pad+b.width),ey=Math.min(H,y-pad+b.height),sw=ex-sx,sh=ey-sy;
+  if(sw>0&&sh>0)a.drawImage(img,sx*img.width/W,sy*img.height/H,sw*img.width/W,sh*img.height/H,sx+pad-x,sy+pad-y,sw,sh);
+  a.restore();
   a.strokeStyle='rgba(16,25,32,.65)';a.lineWidth=Math.max(.6,Math.min(w,h)*.012);a.stroke(path);
-  pieces.push({id,r,j,x,y,pad,bitmap:b,path,edge:r===0||j===0||r===rows-1||j===cols-1,placed:!!saved?.states[id]?.placed,tray:saved?.states[id]?.tray||0,group:null})
+  pieces.push({id,r,j,x,y,pad,bitmap:b,path,edge:r===0||j===0||r===rows-1||j===cols-1,placed:!!saved?.states[id]?.placed,tray:saved?.states[id]?.tray||0,group:null});
+  if(performance.now()-lastYield>14){const progress='Préparation du puzzle… '+Math.round(pieces.length/n*100)+' %';message(progress);if($('gallery').open)$('galleryStatus').textContent=progress;await yieldUI();lastYield=performance.now()}
  }
 
  // Restore independent movable clusters as well as validated pieces.
@@ -102,41 +207,60 @@ function createPieces(saved){
  $('empty').hidden=true;$('original').src=imageData;$('count').value=n;
  for(const id of ['restart','show','grid','minus','fit','plus','edges'])$(id).disabled=false;
  $('grid').classList.toggle('active',grid);$('grid').setAttribute('aria-pressed',grid);$('edges').classList.toggle('active',edgeOnly);$('edges').setAttribute('aria-pressed',edgeOnly);
- fit();renderTray(true);update();message(done?'Puzzle terminé !':'Posez et assemblez librement les pièces. Elles s’aimantent à leurs voisines ou à leur emplacement final.');scheduleSave()
+ resetLockedLayer();building=false;document.body.classList.remove('building');fit();renderTray(true);initializeRewards(saved);update();message(done?'Puzzle terminé !':'Posez et assemblez librement les pièces. Elles s’aimantent à leurs voisines ou à leur emplacement final.');scheduleSave()
+ }finally{building=false;document.body.classList.remove('building')}
 }
 function visible(p){return !p.placed&&!p.group&&p.tray===activeTray&&(!edgeOnly||p.edge)}
-function syncSelection(){for(const b of strip.querySelectorAll('.tile')){let on=Number(b.dataset.id)===selected;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',on)}$('target').disabled=selected===null;$('move').disabled=selected===null;board.classList.toggle('placing',selected!==null&&!pieces[selected]?.group)}
-function refreshTabs(){trayButtons.forEach((b,i)=>{const n=pieces.filter(p=>!p.placed&&!p.group&&p.tray===i).length;b.textContent=tabNames[i]+' · '+n;b.classList.toggle('active',i===activeTray);b.setAttribute('aria-pressed',i===activeTray)})}
-function removeTile(p){strip.querySelector('[data-id="'+p.id+'"]')?.remove();if(!strip.querySelector('.tile')&&!strip.querySelector('.noPieces')){let empty=document.createElement('span');empty.className='noPieces';empty.textContent='Aucune pièce dans cette vue.';strip.append(empty)}refreshTabs();syncSelection()}
-function renderTray(reset=false){
- const old=strip.scrollLeft;strip.replaceChildren();let visibleCount=0;
- for(const id of order){const p=pieces[id];if(!visible(p))continue;visibleCount++;
- const button=document.createElement('button');button.className='tile';button.dataset.id=id;button.setAttribute('aria-label','Sélectionner la pièce '+(id+1));button.setAttribute('aria-pressed',false);
- const thumb=document.createElement('canvas');thumb.width=thumb.height=160;const tc=thumb.getContext('2d'),b=p.bitmap,ratio=Math.min(148/b.width,148/b.height);tc.drawImage(b,(160-b.width*ratio)/2,(160-b.height*ratio)/2,b.width*ratio,b.height*ratio);button.append(thumb);
- button.addEventListener('pointerdown',e=>beginDrag(e,p));button.addEventListener('click',e=>{if(e.detail===0){selected=p.id;syncSelection()}});strip.append(button)}
- if(!visibleCount){let empty=document.createElement('span');empty.className='noPieces';empty.textContent=pieces.length?'Aucune pièce dans cette vue.':'Les pièces apparaîtront ici.';strip.append(empty)}
- refreshTabs();
- strip.scrollLeft=reset?0:old;syncSelection()
+function syncSelection(){for(const [id,b] of trayNodes){const on=id===selected;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',on)}$('target').disabled=selected===null;$('move').disabled=selected===null;board.classList.toggle('placing',selected!==null&&!pieces[selected]?.group)}
+function refreshTabs(){const counts=[0,0,0,0,0];for(const p of pieces)if(!p.placed&&!p.group)counts[p.tray]++;trayButtons.forEach((b,i)=>{const label=tabNames[i]+' · '+counts[i];if(b.textContent!==label)b.textContent=label;b.classList.toggle('active',i===activeTray);b.setAttribute('aria-pressed',i===activeTray)})}
+function slotSize(){return (window.innerWidth<=800?88:114)+6}
+function makeTile(id){const p=pieces[id],button=document.createElement('button');button.className='tile';button.dataset.id=id;button.setAttribute('aria-label','Sélectionner la pièce '+(id+1));button.setAttribute('aria-pressed',false);
+ const thumb=document.createElement('canvas');thumb.width=thumb.height=128;const tc=thumb.getContext('2d'),b=p.bitmap,ratio=Math.min(118/b.width,118/b.height);tc.drawImage(b,(128-b.width*ratio)/2,(128-b.height*ratio)/2,b.width*ratio,b.height*ratio);button.append(thumb);
+ button.addEventListener('pointerdown',e=>beginDrag(e,p));button.addEventListener('click',e=>{if(e.detail===0){selected=p.id;syncSelection()}});return button}
+function paintTray(){
+ trayRAF=0;if(building)return;const slot=slotSize(),first=Math.max(0,Math.floor(strip.scrollLeft/slot)-4),last=Math.min(trayIds.length,Math.ceil((strip.scrollLeft+strip.clientWidth)/slot)+4),needed=new Set(trayIds.slice(first,last));
+ for(const [id,b] of trayNodes)if(!needed.has(id)&&drag?.p.id!==id){b.remove();trayNodes.delete(id)}
+ for(let i=first;i<last;i++){const id=trayIds[i];let b=trayNodes.get(id);if(!b){b=makeTile(id);trayNodes.set(id,b);track.append(b)}b.style.left=(4+i*slot)+'px';}
+ syncSelection()
 }
-function size(){const dpr=Math.min(devicePixelRatio||1,2);board.width=Math.round(board.clientWidth*dpr);board.height=Math.round(board.clientHeight*dpr);draw()}
-function fit(){if(!pieces.length)return;const cw=board.clientWidth,ch=board.clientHeight;baseScale=Math.min((cw-44)/W,(ch-40)/H);scale=Math.max(.001,baseScale);ox=(cw-W*scale)/2;oy=(ch-H*scale)/2;draw();zoomLabel()}
+function queueTray(){if(!trayRAF)trayRAF=requestAnimationFrame(paintTray)}
+function removeTile(p){renderTray()}
+function renderTray(reset=false){
+ const old=strip.scrollLeft;trayIds=order.filter(id=>pieces[id]&&visible(pieces[id]));track.style.width=(trayIds.length?trayIds.length*slotSize()+8:0)+'px';
+ if(track.parentNode!==strip)strip.replaceChildren(track);track.querySelector('.noPieces')?.remove();
+ if(!trayIds.length){const empty=document.createElement('span');empty.className='noPieces';empty.textContent=pieces.length?'Aucune pièce dans cette vue.':'Les pièces apparaîtront ici.';track.append(empty)}
+ refreshTabs();strip.scrollLeft=reset?0:Math.min(old,Math.max(0,trayIds.length*slotSize()+8-strip.clientWidth));paintTray()
+}
+strip.addEventListener('scroll',queueTray,{passive:true});
+function size(){const dpr=Math.min(devicePixelRatio||1,2),cw=board.clientWidth,ch=board.clientHeight;const changed=cw!==boardCssW||ch!==boardCssH;boardCssW=cw;boardCssH=ch;if(board.width!==Math.round(cw*dpr))board.width=Math.round(cw*dpr);if(board.height!==Math.round(ch*dpr))board.height=Math.round(ch*dpr);draw();return changed}
+function fit(){if(!pieces.length||building)return;const cw=board.clientWidth,ch=board.clientHeight;baseScale=Math.min((cw-44)/W,(ch-40)/H);scale=Math.max(.001,baseScale);ox=(cw-W*scale)/2;oy=(ch-H*scale)/2;draw();zoomLabel()}
 function zoomLabel(){$('fit').textContent=Math.round(scale/baseScale*100)+' %'}
-function zoom(f,cx=board.clientWidth/2,cy=board.clientHeight/2){if(!pieces.length)return;let next=Math.max(baseScale*.65,Math.min(baseScale*8,scale*f));ox=cx-(cx-ox)*next/scale;oy=cy-(cy-oy)*next/scale;scale=next;zoomLabel();draw()}
-function draw(){
- const dpr=board.width/Math.max(1,board.clientWidth);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,board.clientWidth,board.clientHeight);if(!pieces.length)return;
+function zoom(f,cx=board.clientWidth/2,cy=board.clientHeight/2){if(!pieces.length||building)return;let next=Math.max(baseScale*.65,Math.min(baseScale*8,scale*f));ox=cx-(cx-ox)*next/scale;oy=cy-(cy-oy)*next/scale;scale=next;zoomLabel();draw()}
+function resetLockedLayer(){lockedCanvas.width=Math.ceil(W);lockedCanvas.height=Math.ceil(H);lockedCtx.setTransform(lockedCanvas.width/W,0,0,lockedCanvas.height/H,0,0);for(const p of pieces)if(p.placed)lockedCtx.drawImage(p.bitmap,p.x-p.pad,p.y-p.pad)}
+function groupBitmap(g){if(groupCache?.group===g&&groupCache.count===g.ids.length)return groupCache;let left=Infinity,top=Infinity,right=-Infinity,bottom=-Infinity;for(const id of g.ids){const p=pieces[id];left=Math.min(left,p.x-p.pad);top=Math.min(top,p.y-p.pad);right=Math.max(right,p.x-p.pad+p.bitmap.width);bottom=Math.max(bottom,p.y-p.pad+p.bitmap.height)}
+ const c=document.createElement('canvas');c.width=Math.ceil(right-left);c.height=Math.ceil(bottom-top);const a=c.getContext('2d');for(const id of g.ids){const p=pieces[id];a.drawImage(p.bitmap,p.x-p.pad-left,p.y-p.pad-top)}groupCache={group:g,count:g.ids.length,canvas:c,left,top};return groupCache}
+function draw(){if(!paintRAF)paintRAF=requestAnimationFrame(paintBoard)}
+function paintBoard(){
+ paintRAF=0;const dpr=board.width/Math.max(1,board.clientWidth);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,board.clientWidth,board.clientHeight);if(!pieces.length||building)return;
  ctx.translate(ox,oy);ctx.scale(scale,scale);
  ctx.fillStyle='#393651';ctx.fillRect(0,0,W,H);ctx.strokeStyle='#b99cff';ctx.lineWidth=2/scale;ctx.strokeRect(0,0,W,H);
  if(grid){ctx.strokeStyle='#b9a6e14a';ctx.lineWidth=.8/scale;ctx.beginPath();for(let j=1;j<cols;j++){ctx.moveTo(j*w,0);ctx.lineTo(j*w,H)}for(let r=1;r<rows;r++){ctx.moveTo(0,r*h);ctx.lineTo(W,r*h)}ctx.stroke()}
- for(const p of pieces)if(p.placed)ctx.drawImage(p.bitmap,p.x-p.pad,p.y-p.pad);
+ ctx.drawImage(lockedCanvas,0,0,W,H);
  if(done){ctx.drawImage(img,0,0,W,H)}
- for(const g of looseGroups)for(const id of g.ids){const p=pieces[id];ctx.drawImage(p.bitmap,p.x+g.dx-p.pad,p.y+g.dy-p.pad)}
+ const xmin=-ox/scale,ymin=-oy/scale,xmax=(board.clientWidth-ox)/scale,ymax=(board.clientHeight-oy)/scale;
+ for(const g of looseGroups){if(g===pan?.g&&g.ids.length>=8){const cache=groupBitmap(g);ctx.drawImage(cache.canvas,cache.left+g.dx,cache.top+g.dy);continue}for(const id of g.ids){const p=pieces[id],x=p.x+g.dx-p.pad,y=p.y+g.dy-p.pad;if(x>xmax||y>ymax||x+p.bitmap.width<xmin||y+p.bitmap.height<ymin)continue;ctx.drawImage(p.bitmap,x,y)}}
 
  if(flash&&!done){for(const id of flash.ids){const p=pieces[id];if(!p.placed&&!p.group)continue;ctx.save();ctx.translate(p.x+(p.group?.dx||0)-p.pad,p.y+(p.group?.dy||0)-p.pad);ctx.strokeStyle='#8effc7';ctx.lineWidth=3/scale;ctx.stroke(p.path);ctx.restore()}}
 }
-function beginDrag(e,p){if(e.button!==0||loading)return;selected=p.id;syncSelection();drag={p,id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};if(e.pointerType==='mouse')e.preventDefault()}
-function ghostAt(p,x,y){const b=p.bitmap,sw=b.width*scale,sh=b.height*scale;let dpr=Math.min(devicePixelRatio||1,2);ghost.width=Math.max(1,Math.ceil(sw*dpr));ghost.height=Math.max(1,Math.ceil(sh*dpr));gc.drawImage(b,0,0,ghost.width,ghost.height);ghost.style.width=sw+'px';ghost.style.height=sh+'px';ghost.style.left=(x-(p.pad+w/2)*scale)+'px';ghost.style.top=(y-(p.pad+h/2)*scale)+'px';ghost.style.display='block'}
+function beginDrag(e,p){if(e.button!==0||loading||building)return;ghostKey='';selected=p.id;syncSelection();drag={p,id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};if(e.pointerType==='mouse')e.preventDefault()}
+function ghostAt(p,x,y){ghostPending={p,x,y};if(!ghostRAF)ghostRAF=requestAnimationFrame(paintGhost)}
+function paintGhost(){ghostRAF=0;if(!drag||!ghostPending)return;const {p,x,y}=ghostPending,b=p.bitmap,sw=b.width*scale,sh=b.height*scale,key=p.id+':'+scale;
+ if(key!==ghostKey){ghostKey=key;const dpr=Math.min(devicePixelRatio||1,2);ghost.width=Math.max(1,Math.ceil(sw*dpr));ghost.height=Math.max(1,Math.ceil(sh*dpr));gc.drawImage(b,0,0,ghost.width,ghost.height);ghost.style.width=sw+'px';ghost.style.height=sh+'px';ghost.style.left='0';ghost.style.top='0'}
+ ghost.style.transform='translate3d('+(x-(p.pad+w/2)*scale)+'px,'+(y-(p.pad+h/2)*scale)+'px,0)';ghost.style.display='block';
+ const dest=targetTab(x,y);trayButtons.forEach((b,i)=>b.classList.toggle('drop',dest===i))
+}
 function targetTab(x,y){const el=document.elementFromPoint(x,y)?.closest('[data-tray]');return el?Number(el.dataset.tray):null}
-function onMove(e){if(!drag||drag.id!==e.pointerId)return;if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>5)drag.moved=true;if(!drag.moved)return;ghostAt(drag.p,e.clientX,e.clientY);const dest=targetTab(e.clientX,e.clientY);trayButtons.forEach((b,i)=>b.classList.toggle('drop',dest===i))}
+function onMove(e){if(!drag||drag.id!==e.pointerId)return;if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>5)drag.moved=true;if(!drag.moved)return;ghostAt(drag.p,e.clientX,e.clientY)}
 function toBoard(x,y){const b=board.getBoundingClientRect();return {x:(x-b.left-ox)/scale,y:(y-b.top-oy)/scale}}
 function near(dx,dy,tolerance=.36){return Math.abs(dx)<=w*tolerance&&Math.abs(dy)<=h*tolerance}
 function neighbors(id){const p=pieces[id],a=[];if(p.j>0)a.push(id-1);if(p.j<cols-1)a.push(id+1);if(p.r>0)a.push(id-cols);if(p.r<rows-1)a.push(id+cols);return a}
@@ -144,7 +268,7 @@ function removeGroup(g){const i=looseGroups.indexOf(g);if(i>=0)looseGroups.splic
 function glow(ids){flash={ids:[...ids]};clearTimeout(flashTimer);flashTimer=setTimeout(()=>{flash=null;draw()},700)}
 function lockGroup(g){
  const ids=[...g.ids];removeGroup(g);
- for(const id of ids){const p=pieces[id];p.group=null;p.placed=true}
+ for(const id of ids){const p=pieces[id];p.group=null;p.placed=true;lockedCtx.drawImage(p.bitmap,p.x-p.pad,p.y-p.pad)}
  selected=null;update();syncSelection();glow(ids);
  message(done?'Bravo ! Puzzle terminé.':ids.length===1?'✓ Pièce aimantée au bon endroit et verrouillée.':'✓ '+ids.length+' pièces aimantées au bon endroit et verrouillées.','good')
 }
@@ -164,7 +288,7 @@ function snapGroup(g){
    // Join the moved group to the stationary group, maintaining exact adjacency.
    g.dx=best.dx;g.dy=best.dy;
    for(const id of best.ids){pieces[id].group=g;g.ids.push(id)}
-   removeGroup(best);joined=true;
+   removeGroup(best);groupCache=null;joined=true;
    if(near(g.dx,g.dy)){lockGroup(g);return}
  }
  if(joined){glow(g.ids);message('✓ '+g.ids.length+' pièces assemblées ! Le groupe reste déplaçable.','good')}
@@ -185,7 +309,7 @@ function hitPiece(a){
  if(x>=0&&y>=0&&x<p.bitmap.width&&y<p.bitmap.height&&p.bitmap.getContext('2d').isPointInPath(p.path,x,y))return p}}
  return null
 }
-function endDrag(e){if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;ghost.style.display='none';trayButtons.forEach(b=>b.classList.remove('drop'));if(!d.moved){message('Pièce sélectionnée. Cliquez où vous voulez la poser sur le plateau.');return}
+function endDrag(e){if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;ghostPending=null;ghost.style.display='none';queueTray();trayButtons.forEach(b=>b.classList.remove('drop'));if(!d.moved){message('Pièce sélectionnée. Cliquez où vous voulez la poser sur le plateau.');return}
  if(e.type==='pointercancel')return;
  const dest=targetTab(e.clientX,e.clientY),r=board.getBoundingClientRect();
  if(dest!==null)moveTo(d.p,dest);
@@ -193,7 +317,7 @@ function endDrag(e){if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=nul
 }
 window.addEventListener('pointermove',onMove);window.addEventListener('pointerup',endDrag);window.addEventListener('pointercancel',endDrag);
 board.addEventListener('pointerdown',e=>{
- if(!pieces.length||e.button!==0||drag)return;
+ if(!pieces.length||e.button!==0||drag||building||loading)return;
  const hit=hitPiece(toBoard(e.clientX,e.clientY)),g=hit?.group;
  pan={id:e.pointerId,x:e.clientX,y:e.clientY,ox,oy,moved:false,hit,g,dx:g?.dx,dy:g?.dy,pending:selected!==null&&!pieces[selected]?.group?selected:null};
  board.setPointerCapture(e.pointerId)
@@ -210,7 +334,7 @@ board.addEventListener('pointerup',e=>{
  if(d.moved&&d.g){const dest=targetTab(e.clientX,e.clientY),r=board.getBoundingClientRect();
    if(dest!==null){moveTo(d.hit,dest);return}
    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){d.g.dx=d.dx;d.g.dy=d.dy;draw();return}
-   snapGroup(d.g);syncSelection();draw();scheduleSave()
+   d.g.dx=d.dx+(e.clientX-d.x)/scale;d.g.dy=d.dy+(e.clientY-d.y)/scale;snapGroup(d.g);groupCache=null;syncSelection();draw();scheduleSave()
  }else if(!d.moved&&d.pending!==null){place(pieces[d.pending],e.clientX,e.clientY)}
  else if(!d.moved&&d.hit){selected=d.hit.id;syncSelection();message('Groupe sélectionné : déplacez-le ou rangez-le.')}
 });
@@ -224,15 +348,15 @@ $('grid').onclick=()=>{grid=!grid;$('grid').classList.toggle('active',grid);$('g
 $('move').onclick=()=>moveTo(pieces[selected],Number($('target').value));
 $('show').onclick=()=>$('modal').showModal();$('close').onclick=()=>$('modal').close();$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){selected=null;syncSelection()}});
-function update(){const total=pieces.length,placed=pieces.filter(p=>p.placed).length;if(total&&placed===total&&!done){elapsed+=Date.now()-startTime;done=true}
- $('stats').textContent=placed+' / '+total+' pièces';$('progress').value=total?placed/total*100:0;const sec=Math.floor((elapsed+(total&&!done?Date.now()-startTime:0))/1000);$('time').textContent=[Math.floor(sec/60),sec%60].map(x=>String(x).padStart(2,'0')).join(':')}
+function update(){if(building)return;const total=pieces.length,placed=pieces.filter(p=>p.placed).length;if(total&&placed===total&&!done){elapsed+=Date.now()-startTime;done=true;if(rewardRun){openRewardDialog();claimReward()}}
+ $('stats').textContent=placed+' / '+total+' pièces';$('progress').value=total?placed/total*100:0;const sec=Math.floor((elapsed+(total&&!done?Date.now()-startTime:0))/1000);$('time').textContent=[Math.floor(sec/60),sec%60].map(x=>String(x).padStart(2,'0')).join(':');if(rewardRun?.status==='wait'&&$('rewardDialog').open)updateRewardUI()}
 setInterval(update,1000);
 function decode(src){return new Promise((resolve,reject)=>{let im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(new Error('Image illisible'));im.src=src})}
-function normalizeImage(im){let b=document.createElement('canvas'),ratio=Math.min(1,2400/Math.max(im.width,im.height));b.width=Math.max(1,Math.round(im.width*ratio));b.height=Math.max(1,Math.round(im.height*ratio));b.getContext('2d').drawImage(im,0,0,b.width,b.height);return b.toDataURL('image/png')}
+async function normalizeImage(im){let b=document.createElement('canvas'),ratio=Math.min(1,2400/Math.max(im.width,im.height));b.width=Math.max(1,Math.round(im.width*ratio));b.height=Math.max(1,Math.round(im.height*ratio));b.getContext('2d').drawImage(im,0,0,b.width,b.height);if(!b.toBlob)return b.toDataURL('image/png');return await new Promise((resolve,reject)=>b.toBlob(blob=>{if(!blob){reject(Error('Encodage impossible'));return}const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(blob)},'image/png'))}
 async function startFromImage(im,name,kind,n){
- const data=normalizeImage(im),normalized=await decode(data);img=normalized;imageData=data;sourceName=name;sourceKind=kind;$('sourceName').textContent=name;$('count').value=n;createPieces()
+ const data=await normalizeImage(im),normalized=await decode(data);img=normalized;imageData=data;sourceName=name;sourceKind=kind;$('sourceName').textContent=name;$('count').value=n;await createPieces()
 }
-function canReplace(){return playerId&&!loading&&(!pieces.length||confirm('Remplacer le puzzle en cours sur cet appareil ?'))}
+function canReplace(){return mayReplacePuzzle()}
 $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!canReplace())return;loading=true;try{const url=URL.createObjectURL(f);try{const im=await decode(url);await startFromImage(im,f.name,'private',Number($('count').value))}finally{URL.revokeObjectURL(url)}}catch(err){message('Impossible de lire cette image. Essayez un fichier JPG ou PNG.','bad')}finally{loading=false}};
 $('emptyImport').onclick=()=>$('file').click();
 function galleryUrl(path){
@@ -289,7 +413,7 @@ async function loadGallery(force=false){
   const entries=await repositoryImages(force);
   for(const entry of entries){if(!entry||typeof entry.title!=='string')continue;let url;try{url=galleryUrl(entry.src)}catch(_){continue}if(!url)continue;
    const title=entry.title,category=typeof entry.category==='string'?entry.category:'Illustration',button=document.createElement('button'),thumbnail=document.createElement('img'),label=document.createElement('span'),sub=document.createElement('small');
-   button.className='gallery-card';thumbnail.alt=title;thumbnail.loading='lazy';thumbnail.src=url;thumbnail.onerror=()=>{thumbnail.alt='Image indisponible';button.disabled=true;sub.textContent='Fichier introuvable'};
+   button.className='gallery-card';thumbnail.alt=title;thumbnail.loading='lazy';thumbnail.decoding='async';thumbnail.src=url;thumbnail.onerror=()=>{thumbnail.alt='Image indisponible';button.disabled=true;sub.textContent='Fichier introuvable'};
    label.textContent=title;sub.textContent=category;button.append(thumbnail,label,sub);button.onclick=async()=>{if(!canReplace())return;loading=true;button.disabled=true;$('galleryStatus').textContent='Préparation du puzzle…';
     try{const im=await decode(url);await startFromImage(im,title,'gallery',Number($('galleryCount').value));$('gallery').close()}catch(err){$('galleryStatus').textContent='Impossible de charger cette illustration.'}finally{loading=false;button.disabled=false}};
    $('galleryGrid').append(button);galleryEntries.push({title,category,button})
@@ -298,24 +422,32 @@ async function loadGallery(force=false){
  }catch(err){$('galleryStatus').textContent='Impossible de lire le dossier GitHub. Vérifiez que le dépôt est public et utilisez Actualiser. Vous pouvez toujours importer une image personnelle.'}
 }
 let galleryLoading=false;
-async function openGallery(){if(!playerId||galleryLoading||loading)return;$('galleryCount').value=$('count').value;$('gallerySearch').value='';$('gallery').showModal();galleryLoading=true;try{await loadGallery()}finally{galleryLoading=false}}
+async function openGallery(){if(!playerId||galleryLoading||loading)return;$('galleryCount').value=$('count').value;updateGalleryReward();$('gallerySearch').value='';$('gallery').showModal();galleryLoading=true;try{await loadGallery()}finally{galleryLoading=false}}
 $('openGallery').onclick=openGallery;$('emptyGallery').onclick=openGallery;$('galleryClose').onclick=()=>$('gallery').close();$('galleryRefresh').onclick=async()=>{if(galleryLoading||loading)return;galleryLoading=true;$('galleryRefresh').disabled=true;try{await loadGallery(true)}finally{galleryLoading=false;$('galleryRefresh').disabled=false}};$('gallerySearch').oninput=renderGallery;
-$('restart').onclick=()=>{if(img&&!loading&&confirm('Créer une nouvelle découpe et remplacer la partie en cours ?'))createPieces()};
+$('restart').onclick=async()=>{if(img&&mayReplacePuzzle()){loading=true;try{await createPieces()}finally{loading=false}}};
 const dbPromise=new Promise((resolve,reject)=>{try{const r=indexedDB.open('BOTMAtelierPuzzle',1);r.onupgradeneeded=()=>r.result.createObjectStore('games');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)}catch(e){reject(e)}});dbPromise.catch(()=>{$('save').textContent='Sauvegarde indisponible'});
-function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(save,100)}
-async function save(){if(!ready||!playerId||!pieces.length||!imageData)return;const account=playerId,state={sourceName,sourceKind,imageData,count:pieces.length,cols,rows,hor,ver,order,states:pieces.map(p=>({placed:p.placed,tray:p.tray})),looseGroups:looseGroups.map(g=>({ids:g.ids,dx:g.dx,dy:g.dy})),activeTray,edgeOnly,grid,elapsed:elapsed+(done?0:Date.now()-startTime)};try{const db=await dbPromise;if(account!==playerId)return;const tx=db.transaction('games','readwrite');tx.objectStore('games').put(state,'player:'+account);tx.oncomplete=()=>{$('save').textContent='✓ Sauvegardé'};tx.onerror=()=>{$('save').textContent='Échec de sauvegarde'}}catch(e){$('save').textContent='Sauvegarde indisponible'}}
-async function restore(){const account=playerId;try{const db=await dbPromise;if(!account||account!==playerId)return;const s=await new Promise((resolve,reject)=>{const r=db.transaction('games').objectStore('games').get('player:'+account);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});if(s&&!pieces.length&&!loading&&allowed.includes(s.count)){const im=await decode(s.imageData);if(account===playerId&&!pieces.length&&!loading){img=im;imageData=s.imageData;sourceName=s.sourceName||'Puzzle sauvegardé';sourceKind=s.sourceKind||'private';$('sourceName').textContent=sourceName;createPieces(s);message('Votre puzzle sauvegardé a été restauré.','good')}}}catch(e){$('save').textContent='Sauvegarde indisponible'}finally{ready=!!playerId;if(ready&&pieces.length)scheduleSave()}}
+function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(save,350)}
+async function save(){
+ if(!ready||!playerId||!pieces.length||!imageData||building||drag||pan)return;
+ if(saveInProgress){saveAgain=true;return}
+ saveInProgress=true;const account=playerId,revision=gameRevision,dirty=saveImageDirty,state={sourceName,sourceKind,rewardRun:snapshotReward(),count:pieces.length,cols,rows,hor,ver,order,states:pieces.map(p=>({placed:p.placed,tray:p.tray})),looseGroups:looseGroups.map(g=>({ids:[...g.ids],dx:g.dx,dy:g.dy})),activeTray,edgeOnly,grid,elapsed:elapsed+(done?0:Date.now()-startTime)},image=dirty?imageData:null;
+ try{const db=await dbPromise;if(account!==playerId||revision!==gameRevision)return;const tx=db.transaction('games','readwrite'),store=tx.objectStore('games');if(dirty)store.put(image,'image:'+account);store.put(state,'player:'+account);
+ await new Promise((resolve,reject)=>{tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)});
+ if(revision===gameRevision&&account===playerId){if(dirty)saveImageDirty=false;$('save').textContent='✓ Sauvegardé'}
+ }catch(e){$('save').textContent='Échec de sauvegarde'}finally{saveInProgress=false;if(saveAgain){saveAgain=false;scheduleSave()}}
+}
+async function restore(){const account=playerId;try{const db=await dbPromise;if(!account||account!==playerId)return;const [s,storedImage]=await new Promise((resolve,reject)=>{const tx=db.transaction('games'),store=tx.objectStore('games'),r=store.get('player:'+account),im=store.get('image:'+account);tx.oncomplete=()=>resolve([r.result,im.result]);tx.onerror=()=>reject(tx.error)});if(s&&!pieces.length&&!loading&&allowed.includes(s.count)){const savedImage=s.imageData||storedImage;if(!savedImage)throw Error('Image de sauvegarde absente');const im=await decode(savedImage);if(account===playerId&&!pieces.length&&!loading){img=im;imageData=savedImage;sourceName=s.sourceName||'Puzzle sauvegardé';sourceKind=s.sourceKind||'private';$('sourceName').textContent=sourceName;await createPieces(s);saveImageDirty=!!s.imageData;message('Votre puzzle sauvegardé a été restauré.','good')}}}catch(e){$('save').textContent='Sauvegarde indisponible'}finally{ready=!!playerId;if(ready&&pieces.length)scheduleSave()}}
 setInterval(()=>{if(!done)save()},10000);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
-new ResizeObserver(()=>{size();if(pieces.length)fit()}).observe($('stage'));size();renderTray();
+new ResizeObserver(()=>{if(size()&&pieces.length&&!building)fit();queueTray()}).observe($('stage'));window.addEventListener('resize',()=>{track.style.width=(trayIds.length*slotSize()+8)+'px';queueTray()});size();renderTray();
 async function connectBOTM(){
  try{
   const {BOTM,supabase}=await import('./app.js');const session=await BOTM.requireAuth();if(!session){$('authMessage').textContent='Connectez-vous à BOTM pour jouer.';return}
   let user=session.user;if(!user?.id){const result=await supabase.auth.getUser();user=result.data?.user}
-  if(!user?.id)throw Error('Compte introuvable');playerId=user.id;
+  if(!user?.id)throw Error('Compte introuvable');playerId=user.id;rewardClient=supabase;
   // Never reuse another account's local save if the session changes.
-  supabase.auth.onAuthStateChange((_event,next)=>{if(!next||next.user?.id!==playerId){playerId=null;ready=false;location.href='./index.html'}});
-  await restore();if(!playerId)return;$('authGate').hidden=true;for(const id of ['file','openGallery','emptyGallery','emptyImport'])$(id).disabled=false;
+  supabase.auth.onAuthStateChange((_event,next)=>{if(!next||next.user?.id!==playerId){clearTimeout(rewardTimer);playerId=null;ready=false;location.href='./index.html'}});
+  await restore();if(!playerId)return;updateRewardUI();$('authGate').hidden=true;for(const id of ['file','openGallery','emptyGallery','emptyImport'])$(id).disabled=false;
  }catch(err){$('authMessage').textContent='Connexion BOTM indisponible. Retournez à l’accueil pour vous reconnecter.';console.error(err)}
 }
-connectBOTM();
+updateRewardUI();updateGalleryReward();connectBOTM();
 </script></body></html>
