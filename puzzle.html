@@ -45,7 +45,7 @@ dialog{background:#151f29;color:var(--text);border:1px solid #52616f;border-radi
 <canvas id="ghost"></canvas>
 <dialog id="modal"><div class="modalhead"><strong>Image originale</strong><button id="close">Fermer ✕</button></div><img id="original" alt="Image originale du puzzle"></dialog>
 
-<dialog id="gallery"><div class="modalhead"><h2>Galerie BOTM</h2><button id="galleryClose">Fermer ✕</button></div>
+<dialog id="gallery"><div class="modalhead"><h2>Galerie BOTM</h2><div><button id="galleryRefresh">Actualiser</button> <button id="galleryClose">Fermer ✕</button></div></div>
 <div class="gallery-toolbar"><input id="gallerySearch" type="search" placeholder="Rechercher une image…" aria-label="Rechercher une image"><label>Difficulté <select id="galleryCount" aria-label="Nombre de pièces de la galerie"><option value="100">100</option><option value="200">200</option><option value="400">400</option><option value="500">500</option><option value="800">800</option><option value="1000">1 000</option></select></label></div>
 <div id="galleryStatus" role="status" aria-live="polite"></div><div class="gallery-grid" id="galleryGrid"></div></dialog>
 <div id="authGate"><div><h2 id="authMessage">Connexion à BOTM…</h2><p><a href="./index.html">Retour à l’accueil</a></p></div></div>
@@ -53,7 +53,13 @@ dialog{background:#151f29;color:var(--text);border:1px solid #52616f;border-radi
 'use strict';
 const $=id=>document.getElementById(id),board=$('board'),ctx=board.getContext('2d'),strip=$('strip'),ghost=$('ghost'),gc=ghost.getContext('2d');
 const allowed=[100,200,400,500,800,1000], tabNames=['Pièces','Plateau 1','Plateau 2','Plateau 3','Plateau 4'];
-let img=null,imageData='',pieces=[],looseGroups=[],order=[],cols=0,rows=0,W=0,H=0,w=0,h=0,hor=[],ver=[],selected=null,activeTray=0,edgeOnly=false,grid=false,scale=1,baseScale=1,ox=0,oy=0,elapsed=0,startTime=0,done=false,drag=null,pan=null,saveTimer,flash=null,flashTimer,ready=false,loading=false,playerId=null,sourceName="",sourceKind="",galleryEntries=[];
+// Sur GitHub Pages, le propriétaire et le dépôt sont détectés automatiquement.
+ // Si BOTM utilise un domaine personnalisé, renseigner ici : "proprietaire/BOTM_2.0".
+ const GITHUB_REPOSITORY = "";
+ const GITHUB_BRANCH = ""; // facultatif, branche par défaut si vide
+ const GALLERY_FOLDER = "assets/puzzle";
+ let galleryWarning="";
+ let img=null,imageData='',pieces=[],looseGroups=[],order=[],cols=0,rows=0,W=0,H=0,w=0,h=0,hor=[],ver=[],selected=null,activeTray=0,edgeOnly=false,grid=false,scale=1,baseScale=1,ox=0,oy=0,elapsed=0,startTime=0,done=false,drag=null,pan=null,saveTimer,flash=null,flashTimer,ready=false,loading=false,playerId=null,sourceName="",sourceKind="",galleryEntries=[];
 const trayButtons=tabNames.map((name,i)=>{const b=document.createElement('button');b.dataset.tray=i;b.addEventListener('click',()=>{activeTray=i;selected=null;renderTray(true);scheduleSave()});$('tabs').appendChild(b);return b});
 function message(text,kind=''){const e=$('status');e.textContent=text;e.className='status '+kind}
 function edge(path,x,y,dx,dy,s){
@@ -238,12 +244,49 @@ function galleryUrl(path){
 function renderGallery(){
  const q=$('gallerySearch').value.trim().toLocaleLowerCase('fr');let found=0;
  for(const entry of galleryEntries){const show=entry.title.toLocaleLowerCase('fr').includes(q)||entry.category.toLocaleLowerCase('fr').includes(q);entry.button.hidden=!show;if(show)found++}
- $('galleryStatus').textContent=galleryEntries.length?(found?found+' image'+(found>1?'s':'')+' disponible'+(found>1?'s':''):'Aucun résultat.'):'Aucune image configurée pour le moment. Vous pouvez importer une image personnelle.'
+ $('galleryStatus').textContent=(galleryEntries.length?(found?found+' image'+(found>1?'s':'')+' disponible'+(found>1?'s':''):'Aucun résultat.'):'Aucune image dans assets/puzzle pour le moment.')+(galleryWarning?' · '+galleryWarning:'')
 }
-async function loadGallery(){
- $('galleryGrid').replaceChildren();galleryEntries=[];$('galleryStatus').textContent='Chargement de la galerie…';
+function detectRepository(href=location.href){
+ if(GITHUB_REPOSITORY)return GITHUB_REPOSITORY;
+ const u=new URL(href),host=u.hostname.toLowerCase();
+ if(!host.endsWith('.github.io'))return null;
+ const owner=host.slice(0,-'.github.io'.length),parts=u.pathname.split('/').filter(Boolean);
+ if(!owner)return null;
+ const repo=parts.length>1?decodeURIComponent(parts[0]):host;
+ return owner+'/'+repo
+}
+const imageExt=/\.(png|jpe?g|webp|gif|avif)$/i;
+function filesToEntries(files){
+ if(!Array.isArray(files))throw Error('Liste de fichiers invalide');
+ return files.filter(f=>f?.type==='file'&&typeof f.name==='string'&&imageExt.test(f.name)&&!f.name.startsWith('.'))
+ .map(f=>({title:f.name.replace(imageExt,'').replace(/[_-]+/g,' '),category:'Illustration',src:GALLERY_FOLDER+'/'+encodeURIComponent(f.name)}))
+ .sort((a,b)=>a.title.localeCompare(b.title,'fr',{numeric:true}))
+}
+async function repositoryImages(force=false){
+ const repository=detectRepository();
+ if(!repository||!/^[-\w.]+\/[-\w.]+$/.test(repository))throw Error('Dépôt GitHub non identifié');
+ const key='BOTM:puzzle:gallery:'+repository+':'+GITHUB_BRANCH;let cached=null;
+ try{cached=JSON.parse(localStorage.getItem(key)||'null')}catch(_){}
+ galleryWarning='';
+ if(!force&&cached&&Array.isArray(cached.entries)&&Date.now()-cached.at<300000)return cached.entries;
+ const url=new URL('https://api.github.com/repos/'+repository+'/contents/'+GALLERY_FOLDER);
+ if(GITHUB_BRANCH)url.searchParams.set('ref',GITHUB_BRANCH);
  try{
-  const response=await fetch('./assets/puzzle/catalogue.json',{cache:'no-cache'});if(!response.ok)throw Error('Catalogue introuvable');const entries=await response.json();if(!Array.isArray(entries))throw Error('Catalogue invalide');
+ const response=await fetch(url.href,{headers:{Accept:'application/vnd.github+json'},cache:'no-cache'});
+ if(response.status===404){galleryWarning='Dossier introuvable : ajoutez une image dans assets/puzzle sur le dépôt public.';return []}
+ if(!response.ok)throw Error('API GitHub '+response.status);
+ const entries=filesToEntries(await response.json());
+ try{localStorage.setItem(key,JSON.stringify({entries,at:Date.now()}))}catch(_){}
+ return entries
+ }catch(err){
+ if(cached&&Array.isArray(cached.entries)){galleryWarning='GitHub indisponible : dernière liste en cache.';return cached.entries}
+ throw err
+ }
+}
+async function loadGallery(force=false){
+ $('galleryGrid').replaceChildren();galleryEntries=[];$('galleryStatus').textContent='Chargement de la galerie…';galleryWarning='';
+ try{
+  const entries=await repositoryImages(force);
   for(const entry of entries){if(!entry||typeof entry.title!=='string')continue;let url;try{url=galleryUrl(entry.src)}catch(_){continue}if(!url)continue;
    const title=entry.title,category=typeof entry.category==='string'?entry.category:'Illustration',button=document.createElement('button'),thumbnail=document.createElement('img'),label=document.createElement('span'),sub=document.createElement('small');
    button.className='gallery-card';thumbnail.alt=title;thumbnail.loading='lazy';thumbnail.src=url;thumbnail.onerror=()=>{thumbnail.alt='Image indisponible';button.disabled=true;sub.textContent='Fichier introuvable'};
@@ -252,11 +295,11 @@ async function loadGallery(){
    $('galleryGrid').append(button);galleryEntries.push({title,category,button})
   }
   renderGallery()
- }catch(err){$('galleryStatus').textContent='Galerie indisponible. Vous pouvez toujours importer une image personnelle.'}
+ }catch(err){$('galleryStatus').textContent='Impossible de lire le dossier GitHub. Vérifiez que le dépôt est public et utilisez Actualiser. Vous pouvez toujours importer une image personnelle.'}
 }
 let galleryLoading=false;
 async function openGallery(){if(!playerId||galleryLoading||loading)return;$('galleryCount').value=$('count').value;$('gallerySearch').value='';$('gallery').showModal();galleryLoading=true;try{await loadGallery()}finally{galleryLoading=false}}
-$('openGallery').onclick=openGallery;$('emptyGallery').onclick=openGallery;$('galleryClose').onclick=()=>$('gallery').close();$('gallerySearch').oninput=renderGallery;
+$('openGallery').onclick=openGallery;$('emptyGallery').onclick=openGallery;$('galleryClose').onclick=()=>$('gallery').close();$('galleryRefresh').onclick=async()=>{if(galleryLoading||loading)return;galleryLoading=true;$('galleryRefresh').disabled=true;try{await loadGallery(true)}finally{galleryLoading=false;$('galleryRefresh').disabled=false}};$('gallerySearch').oninput=renderGallery;
 $('restart').onclick=()=>{if(img&&!loading&&confirm('Créer une nouvelle découpe et remplacer la partie en cours ?'))createPieces()};
 const dbPromise=new Promise((resolve,reject)=>{try{const r=indexedDB.open('BOTMAtelierPuzzle',1);r.onupgradeneeded=()=>r.result.createObjectStore('games');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)}catch(e){reject(e)}});dbPromise.catch(()=>{$('save').textContent='Sauvegarde indisponible'});
 function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(save,100)}
